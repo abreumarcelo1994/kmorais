@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-20T00:07:39.246Z",
+  "updatedAt": "2026-11-09T01:36:00.000Z",
   "hero": {
     "eyebrow": "KELLY MORAIS · CREATOR + MARKETING",
     "title": "Vìdeos que<br><em>parece conversa</em><br>e gera ação.",
@@ -72,33 +72,33 @@
   "categories": [
     {
       "id": "automotivo",
-      "name": "Automotivo",
-      "description": "produto em uso, sem enrolacao"
+      "name": "Beleza",
+      "description": "cabelo, make e resultado de verdade"
     },
     {
       "id": "tech",
-      "name": "Tech",
-      "description": "explicacao simples, desejo imediato"
+      "name": "Saúde e Autocuidado",
+      "description": "cuidado no dia a dia, sem complicar"
     },
     {
       "id": "casa",
-      "name": "Casa & Decor",
-      "description": "detalhes que fazem sentir"
+      "name": "Tech & Apps",
+      "description": "explicação simples, desejo imediato"
     },
     {
       "id": "maternidade",
-      "name": "Maternidade",
-      "description": "vida real que gera confianca"
+      "name": "Casa e Lifestyle",
+      "description": "rotina de casa, do jeito que é"
     },
     {
       "id": "beleza",
-      "name": "Beleza & Autocuidado",
-      "description": "textura, rotina e resultado"
+      "name": "Experiência",
+      "description": "a marca vivida na prática"
     },
     {
       "id": "marketplace",
-      "name": "Marketplace & Ads",
-      "description": "video curto com foco no produto"
+      "name": "Maternidade",
+      "description": "vida real que gera confiança"
     }
   ],
   "portfolioVideos": [
