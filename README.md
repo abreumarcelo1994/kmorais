@@ -115,6 +115,7 @@ O projeto possui um editor visual in-browser (`admin.html`) para gerenciamento d
 ## 7. Fluxo de Publicação e Deploy Contínuo (CI/CD)
 
 Toda alteração enviada para o branch `main` (seja via Git ou via painel CMS) dispara automaticamente a esteira do GitHub Actions (`.github/workflows/deploy.yml`), publicando as alterações em produção em menos de 60 segundos.
+O workflow habilita automaticamente o GitHub Pages quando necessário e utiliza o ambiente `github-pages` para publicar o artefato validado.
 
 ```bash
 git add .
