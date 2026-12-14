@@ -1030,6 +1030,11 @@ video::-webkit-media-controls-panel {
 .form-success p { font: 600 16px var(--display); letter-spacing: -.03em; margin: 0; color: var(--ink); }
 .form-success small { font: 10px var(--mono); color: #68483f; text-transform: uppercase; letter-spacing: .08em; }
 .form-success small a { border-bottom: 1px solid var(--ink); }
+.form-error {
+  margin: 0;
+  color: #8f2f25;
+  font: 500 11px/1.5 var(--mono);
+}
 
 /* === FOOTER =================================================== */
 .site-footer {

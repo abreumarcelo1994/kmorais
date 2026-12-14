@@ -721,6 +721,8 @@ if (contactSection) {
 async function submitWeb3Form(form, successHTML) {
   const submitBtn = form.querySelector('button[type="submit"]');
   const originalBtnText = submitBtn.innerHTML;
+  const previousError = form.querySelector('.form-error');
+  if (previousError) previousError.remove();
 
   submitBtn.innerHTML = 'Enviando… <span aria-hidden="true">↻</span>';
   submitBtn.disabled = true;
@@ -741,21 +743,36 @@ async function submitWeb3Form(form, successHTML) {
     clearTimeout(timeoutId);
     const result = await response.json();
 
-    if (result.success) {
+    if (response.ok && result.success) {
       form.innerHTML = successHTML;
     } else {
       submitBtn.innerHTML = 'Tentar novamente <span aria-hidden="true">↻</span>';
       submitBtn.disabled = false;
-      console.warn('Web3Forms error:', result);
+      showFormError(form, 'Não foi possível confirmar o envio. Tente novamente ou entre em contato pelo WhatsApp/e-mail.');
+      console.warn('Web3Forms request rejected:', result.message || response.status);
     }
   } catch (error) {
     clearTimeout(timeoutId);
     submitBtn.innerHTML = originalBtnText;
     submitBtn.disabled = false;
-    if (error.name !== 'AbortError') {
+    if (error.name === 'AbortError') {
+      showFormError(form, 'O envio demorou mais que o esperado. Verifique sua conexão e tente novamente.');
+    } else {
+      showFormError(form, 'Não foi possível enviar agora. Tente novamente ou entre em contato pelo WhatsApp/e-mail.');
       console.error('Erro ao enviar:', error);
     }
   }
+}
+
+function showFormError(form, message) {
+  let error = form.querySelector('.form-error');
+  if (!error) {
+    error = document.createElement('p');
+    error.className = 'form-error';
+    error.setAttribute('role', 'alert');
+    form.appendChild(error);
+  }
+  error.textContent = message;
 }
 
 const briefingForm = document.querySelector('.briefing-form');
@@ -765,8 +782,8 @@ if (briefingForm) {
     submitWeb3Form(briefingForm, `
       <div class="form-success">
         <span class="form-check">✓</span>
-        <p>Briefing recebido!</p>
-        <small>Já caiu na minha caixa de entrada. Em breve entro em contato.<br>Prefere ir direto? <a href="mailto:marketing.kellymorais@gmail.com">marketing.kellymorais@gmail.com</a></small>
+        <p>Briefing enviado!</p>
+        <small>O formulário confirmou o envio. Em breve entro em contato.<br>Se preferir, fale diretamente: <a href="mailto:marketing.kellymorais@gmail.com">marketing.kellymorais@gmail.com</a></small>
       </div>
     `);
   });
@@ -892,8 +909,8 @@ if (modalBriefingForm) {
     submitWeb3Form(modalBriefingForm, `
       <div class="form-success" style="padding: 20px 0; text-align: center;">
         <span class="form-check" style="margin: 0 auto 10px;">✓</span>
-        <p style="font-size: 18px;">Briefing recebido!</p>
-        <small style="display: block; margin-top: 8px;">Chegou direto na caixa de entrada da Kelly.<br>Em breve ela responderá sua proposta!</small>
+        <p style="font-size: 18px;">Briefing enviado!</p>
+        <small style="display: block; margin-top: 8px;">O formulário confirmou o envio.<br>Em breve a Kelly responderá sua proposta.</small>
       </div>
     `);
   });
