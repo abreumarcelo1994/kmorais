@@ -430,7 +430,10 @@ class KMCMS {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 8000);
     try {
-      const res = await fetch(`content.json?_t=${Date.now()}`, { signal: controller.signal });
+      const res = await fetch(`content.json?_t=${Date.now()}`, {
+        cache: 'no-store',
+        signal: controller.signal
+      });
       clearTimeout(timeoutId);
       if (!res.ok) return null;
       const published = await res.json();
@@ -471,6 +474,24 @@ class KMCMS {
       }
       return null;
     }
+  }
+
+  startPublishedContentSync() {
+    if (this.publishedContentSyncStarted || document.getElementById('admin-save-btn')) return;
+    this.publishedContentSyncStarted = true;
+
+    const sync = () => {
+      if (document.visibilityState === 'hidden' || this.publishedContentSyncInFlight) return;
+      this.publishedContentSyncInFlight = this.fetchPublishedContent()
+        .finally(() => {
+          this.publishedContentSyncInFlight = null;
+        });
+    };
+
+    this.publishedContentSyncTimer = window.setInterval(sync, 15000);
+    window.addEventListener('focus', sync);
+    document.addEventListener('visibilitychange', sync);
+    sync();
   }
 
 
@@ -959,7 +980,11 @@ if (typeof document !== 'undefined') {
     // Remove o escudo anti-FOIC: o applyToPage() já aplicou as URLs corretas,
     // então o placeholder HTML estático já foi sobrescrito com segurança.
     document.getElementById('km-foic-shield')?.remove();
-    kmCMS?.fetchPublishedContent();
+    if (document.getElementById('admin-save-btn')) {
+      kmCMS?.fetchPublishedContent();
+    } else {
+      kmCMS?.startPublishedContentSync();
+    }
   };
 
   if (document.readyState === 'interactive' || document.readyState === 'complete') {

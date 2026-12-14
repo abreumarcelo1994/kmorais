@@ -2161,7 +2161,7 @@ class KMAdminPanel {
       this.showToast(
         localMirrorFailed
           ? '✓ Publicado no GitHub; a cópia local deste dispositivo não foi atualizada.'
-          : '🚀 Salvo no GitHub com sucesso! O site oficial já está atualizando.',
+          : '🚀 Publicado no GitHub. As páginas abertas serão atualizadas após o deploy do GitHub Pages.',
         localMirrorFailed ? 'warning' : 'success'
       );
       return true;

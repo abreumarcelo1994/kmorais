@@ -108,6 +108,7 @@ O projeto possui um editor visual in-browser (`admin.html`) para gerenciamento d
 ### Governança & Segurança de Acesso
 - **Autenticação Criptográfica**: O acesso administrativo é protegido por senha com hashing criptográfico SHA-256 e salt, além de proteção nativa contra ataques de força bruta (rate limiting com bloqueio temporário após tentativas incorretas).
 - **Publicação Segura**: Qualquer alteração enviada para produção exige autorização explícita e credenciais de escrita do GitHub (Personal Access Token - PAT) do administrador ou colaborador oficial, garantindo que usuários não autorizados não possam modificar o site.
+- **Sincronização de Conteúdo**: Após a publicação, páginas públicas abertas verificam `content.json` a cada 15 segundos e ao voltar ao primeiro plano. Abas na mesma origem também recebem atualizações imediatamente pelo armazenamento local e `BroadcastChannel`.
 - **Armazenamento de Mídias**: Mídias enviadas localmente contam com resolução de alta velocidade via `IndexedDB` e purga automática de arquivos órfãos para otimização de banda e armazenamento.
 
 ---

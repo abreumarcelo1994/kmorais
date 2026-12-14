@@ -10,7 +10,7 @@
     "build:css": "node scripts/build-css.js",
     "build:js": "node scripts/build-js.js",
     "build": "npm run build:css && npm run build:js",
-    "test": "node -c script.js cms.js admin.js server.js sw.js",
+    "test": "node -c script.js && node -c cms.js && node -c admin.js && node -c server.js && node -c sw.js && node --test",
     "audit": "node scripts/audit.js",
     "validate": "npm run build && npm test && npm run audit"
   },
