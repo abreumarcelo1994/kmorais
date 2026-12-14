@@ -38,7 +38,8 @@ async function build() {
           'attachSoundButton',
           'muteAllVideosExcept',
           'normalizeVideoUrl',
-          'normalizeImageUrl'
+          'normalizeImageUrl',
+          'normalizeLinkUrl'
         ]
       }
     });

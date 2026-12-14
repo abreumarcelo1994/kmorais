@@ -11,7 +11,7 @@
 
 ## 1. Visão Geral da Arquitetura
 
-O projeto foi construído sob uma arquitetura estática moderna (Jamstack) sem dependências pesadas de frameworks, garantindo **velocidade instantânea**, **segurança máxima (zero vulnerabilidades de servidor)** e **custo zero de hospedagem** com deploy automatizado via GitHub Actions.
+O projeto usa uma arquitetura estática moderna (Jamstack), sem backend de hospedagem, com deploy automatizado via GitHub Actions. Isso reduz a superfície de ataque do site publicado, mas não elimina riscos no painel administrativo, no navegador ou nas credenciais do CMS.
 
 ### Stack Tecnológica
 - **Frontend Core**: HTML5 Semântico, CSS3 Moderno (Custom Properties, Grid, Flexbox, `content-visibility: auto`), JavaScript Puro (ES6+ modular).
@@ -96,6 +96,7 @@ npm start
 ```
 
 O servidor iniciará por padrão na porta 3000 (com detecção automática e fallback para a próxima porta livre caso 3000 esteja ocupada):
+- O servidor escuta somente em `127.0.0.1`; as APIs de desenvolvimento aceitam apenas solicitações locais da mesma origem.
 - **Site Público**: `http://localhost:3000/index.html` (ou porta alternativa exibida no terminal, ex: `3002`)
 - **Painel CMS**: `http://localhost:3000/admin.html` (ou porta alternativa)
 
@@ -108,6 +109,7 @@ O projeto possui um editor visual in-browser (`admin.html`) para gerenciamento d
 ### Governança & Segurança de Acesso
 - **Autenticação Criptográfica**: O acesso administrativo é protegido por senha com hashing criptográfico SHA-256 e salt, além de proteção nativa contra ataques de força bruta (rate limiting com bloqueio temporário após tentativas incorretas).
 - **Publicação Segura**: Qualquer alteração enviada para produção exige autorização explícita e credenciais de escrita do GitHub (Personal Access Token - PAT) do administrador ou colaborador oficial, garantindo que usuários não autorizados não possam modificar o site.
+- **Token do CMS**: O PAT é armazenado no `localStorage` do navegador e deve ter escopo mínimo (somente `kmorais`, `Contents: Read and write`). O bloqueio por senha do painel é uma barreira de interface, não autenticação no servidor; use o admin somente em dispositivos confiáveis e nunca compartilhe o token.
 - **Sincronização de Conteúdo**: Após a publicação, páginas públicas abertas verificam `content.json` a cada 15 segundos e ao voltar ao primeiro plano. Abas na mesma origem também recebem atualizações imediatamente pelo armazenamento local e `BroadcastChannel`.
 - **Armazenamento de Mídias**: Mídias enviadas localmente contam com resolução de alta velocidade via `IndexedDB` e purga automática de arquivos órfãos para otimização de banda e armazenamento.
 

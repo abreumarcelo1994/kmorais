@@ -90,8 +90,7 @@ function getGitHubConfig() {
 
 function saveGitHubConfig(cfg) {
   try {
-    // Nota: token salvo em localStorage como texto puro — seguro pois é client-only e
-    // nunca enviado ao servidor. Não compartilhe o dispositivo sem logout.
+    // O token fica no armazenamento local do navegador e só deve ser usado em dispositivo confiável.
     localStorage.setItem(KM_GH_CONFIG_KEY, JSON.stringify(cfg));
     return true;
   } catch (e) {
@@ -1016,17 +1015,22 @@ class KMAdminPanel {
 
               let img = circle.querySelector('img.brand-logo-img');
               if (!img) {
-                circle.innerHTML = `<img src="${data.posterUrl}" alt="${data.label || currentTitle}" class="brand-logo-img">`;
-              } else {
-                img.src = data.posterUrl;
-                img.alt = data.label || currentTitle;
+                img = document.createElement('img');
+                img.className = 'brand-logo-img';
+                circle.textContent = '';
+                circle.appendChild(img);
               }
+              img.src = data.posterUrl;
+              img.alt = data.label || currentTitle;
             } else {
               circle.classList.remove('has-custom-logo');
               delete circle.dataset.customLogo;
               delete circle.dataset.mediaId;
               if (data.label) {
-                circle.innerHTML = `<span class="brand-name">${data.label}</span>`;
+                const name = document.createElement('span');
+                name.className = 'brand-name';
+                name.textContent = data.label;
+                circle.replaceChildren(name);
               }
             }
           }
@@ -1203,7 +1207,9 @@ class KMAdminPanel {
               else delete caseEl.dataset.coverId;
             }
             if (data.linkUrl) {
-              caseEl.href = data.linkUrl;
+              const safeLink = normalizeLinkUrl(data.linkUrl);
+              if (safeLink) caseEl.href = safeLink;
+              else caseEl.removeAttribute('href');
             }
             const tagEl = caseEl.querySelector('.real-case-content span');
             if (tagEl && data.label) {
@@ -1253,10 +1259,16 @@ class KMAdminPanel {
               else delete img.dataset.mediaId;
             }
             if (data.linkUrl) {
-              photoEl.href = data.linkUrl;
+              const safeLink = normalizeLinkUrl(data.linkUrl);
+              if (safeLink) photoEl.href = safeLink;
+              else photoEl.removeAttribute('href');
             }
             if (span && data.label) {
-              span.innerHTML = `${data.label} <b>&#8599;</b>`;
+              span.textContent = '';
+              span.append(document.createTextNode(data.label));
+              const arrow = document.createElement('b');
+              arrow.textContent = '↗';
+              span.append(' ', arrow);
             }
           }
         });
@@ -2480,7 +2492,13 @@ class KMAdminPanel {
     }
 
     toast.className = `admin-toast is-${type}`;
-    toast.innerHTML = `<span class="admin-toast-check">${icon}</span> <span class="admin-toast-msg">${message}</span>`;
+    const check = document.createElement('span');
+    check.className = 'admin-toast-check';
+    check.textContent = icon;
+    const text = document.createElement('span');
+    text.className = 'admin-toast-msg';
+    text.textContent = String(message);
+    toast.replaceChildren(check, text);
     toast.classList.add('is-visible');
 
     clearTimeout(this._toastTimeout);

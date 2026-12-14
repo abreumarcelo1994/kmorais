@@ -25,6 +25,17 @@ function normalizeVideoUrl(url) {
   return url;
 }
 
+function normalizeLinkUrl(url) {
+  if (!url || typeof url !== 'string') return '';
+  try {
+    const base = typeof window !== 'undefined' ? window.location.href : 'https://kellymorais.com.br/';
+    const parsed = new URL(url.trim(), base);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.href : '';
+  } catch (err) {
+    return '';
+  }
+}
+
 /**
  * Normaliza e otimiza automaticamente URLs de imagens (Unsplash, Cloudinary, etc.)
  * para garantir sempre entrega em WebP e parâmetros de alta performance.
@@ -74,14 +85,42 @@ function normalizeImageUrl(url, maxW) {
   return url;
 }
 
-// Sanitizador anti-XSS para renderização segura de textos e tags básicas do CMS
 function sanitizeHtml(str) {
   if (typeof str !== 'string') return '';
-  return str
-    .replace(/<\s*(?:script|iframe|object|embed|applet|meta|link|style)[^>]*>[\s\S]*?<\s*\/\s*(?:script|iframe|object|embed|applet|meta|link|style)\s*>/gi, '')
-    .replace(/<\s*(?:script|iframe|object|embed|applet|meta|link|style)[^>]*>/gi, '')
-    .replace(/\s+on[a-z]+\s*=\s*(?:'[^']*'|"[^"]*"|[^\s>]+)/gi, '')
-    .replace(/javascript:/gi, '');
+
+  const allowedTags = new Set(['a', 'b', 'br', 'em', 'i', 'li', 'ol', 'p', 's', 'small', 'span', 'strong', 'sub', 'sup', 'u', 'ul']);
+  const blockedTags = new Set(['applet', 'audio', 'base', 'button', 'embed', 'form', 'iframe', 'input', 'link', 'math', 'meta', 'noscript', 'object', 'script', 'select', 'source', 'style', 'svg', 'template', 'textarea', 'video']);
+  const template = document.createElement('template');
+  template.innerHTML = str;
+
+  const cleanChildren = (parent) => {
+    Array.from(parent.children).forEach((element) => {
+      const tag = element.tagName.toLowerCase();
+      if (!allowedTags.has(tag)) {
+        if (blockedTags.has(tag)) {
+          element.remove();
+        } else {
+          cleanChildren(element);
+          element.replaceWith(...Array.from(element.childNodes));
+        }
+        return;
+      }
+
+      Array.from(element.attributes).forEach((attribute) => {
+        if (tag === 'a' && attribute.name === 'href') {
+          const safeHref = normalizeLinkUrl(attribute.value);
+          if (safeHref) element.setAttribute('href', safeHref);
+          else element.removeAttribute('href');
+        } else {
+          element.removeAttribute(attribute.name);
+        }
+      });
+      cleanChildren(element);
+    });
+  };
+
+  cleanChildren(template.content);
+  return template.innerHTML;
 }
 
 // Função utilitária de Deep Merge para preservar propriedades aninhadas e padrões
@@ -628,11 +667,13 @@ class KMCMS {
             circle.dataset.customLogo = normImg;
             let img = circle.querySelector('img.brand-logo-img');
             if (!img) {
-              circle.innerHTML = `<img src="${normImg}" alt="${item.name || ''}" class="brand-logo-img">`;
-            } else if (img.src !== normImg) {
-              img.src = normImg;
-              img.alt = item.name || '';
+              img = document.createElement('img');
+              img.className = 'brand-logo-img';
+              circle.textContent = '';
+              circle.appendChild(img);
             }
+            if (img.src !== normImg) img.src = normImg;
+            img.alt = item.name || '';
           }
         });
       }
@@ -659,7 +700,7 @@ class KMCMS {
           const video = cards[idx].querySelector('video');
           const metaSpan = cards[idx].querySelector('.video-meta span:first-child');
           if (metaSpan && item.label) {
-            metaSpan.innerHTML = item.label;
+            metaSpan.textContent = item.label;
           }
           if (video) {
             video.controls = false;
@@ -706,7 +747,11 @@ class KMCMS {
         data.realCases.forEach((item, idx) => {
           if (!cases[idx] || !item) return;
           const el = cases[idx];
-          if (item.link) el.href = item.link;
+          if (item.link) {
+            const safeLink = normalizeLinkUrl(item.link);
+            if (safeLink) el.href = safeLink;
+            else el.removeAttribute('href');
+          }
           const tag = el.querySelector('.case-platform-tag') || el.querySelector('.real-case-content span');
           const title = el.querySelector('.real-case-content h3');
           const desc = el.querySelector('.real-case-content p');
@@ -735,7 +780,11 @@ class KMCMS {
         data.instagramPosts.forEach((post, idx) => {
           if (!photoCards[idx] || !post) return;
           const card = photoCards[idx];
-          if (post.link) card.href = post.link;
+          if (post.link) {
+            const safeLink = normalizeLinkUrl(post.link);
+            if (safeLink) card.href = safeLink;
+            else card.removeAttribute('href');
+          }
           const span = card.querySelector('span');
           if (span && post.label) {
             span.innerHTML = `${sanitizeHtml(post.label)} <b>&#8599;</b>`;
@@ -811,7 +860,10 @@ class KMCMS {
 
       if (data.contact?.whatsapp) {
         document.querySelectorAll('a[href*="wa.me"]').forEach((a) => {
-          if (data.contact?.whatsappLink) a.href = data.contact.whatsappLink;
+          if (data.contact?.whatsappLink) {
+            const safeLink = normalizeLinkUrl(data.contact.whatsappLink);
+            if (safeLink) a.href = safeLink;
+          }
           if (a.textContent.includes('+55')) a.textContent = data.contact.whatsapp;
         });
       }
@@ -867,10 +919,13 @@ class KMCMS {
                 circle.dataset.customLogo = item.image;
                 let img = circle.querySelector('img.brand-logo-img');
                 if (!img) {
-                  circle.innerHTML = `<img src="${resolved}" alt="${item.name || ''}" class="brand-logo-img">`;
-                } else {
-                  img.src = resolved;
+                  img = document.createElement('img');
+                  img.className = 'brand-logo-img';
+                  circle.textContent = '';
+                  circle.appendChild(img);
                 }
+                img.src = resolved;
+                img.alt = item.name || '';
               }
             } catch (e) {}
           })());
@@ -971,6 +1026,7 @@ if (typeof window !== 'undefined') {
   window.kmCMS = kmCMS;
   window.KMCMS = KMCMS;
   window.normalizeVideoUrl = normalizeVideoUrl;
+  window.normalizeLinkUrl = normalizeLinkUrl;
 }
 
 // Execução ao carregar no browser
@@ -995,7 +1051,7 @@ if (typeof document !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { KMCMS, KMMediaStore, normalizeVideoUrl, deepMerge, defaultCMSContent };
+  module.exports = { KMCMS, KMMediaStore, normalizeVideoUrl, normalizeLinkUrl, deepMerge, defaultCMSContent };
 }
 
 // Sincronização em tempo real entre abas:

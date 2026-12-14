@@ -735,7 +735,7 @@
             <input type="password" id="admin-gh-token" placeholder="ghp_... ou github_pat_..." autocomplete="off" required>
             <button type="button" id="admin-gh-token-toggle" class="admin-toggle-visibility-btn" title="Mostrar/Ocultar token" type="button">👁</button>
           </div>
-          <small>O token fica guardado em segurança apenas no seu navegador atual.</small>
+          <small>O token fica no armazenamento local deste navegador. Use apenas em dispositivo confiável e não compartilhe o código.</small>
         </div>
 
         <div class="admin-gh-grid">
@@ -761,10 +761,10 @@
           <h4>Como gerar seu token no GitHub (1 minuto):</h4>
           <p style="margin: 0 0 10px; font-size: 11px; color: var(--lime);"><strong>Atenção:</strong> sua conta do GitHub precisa ter sido adicionada como Colaboradora no repositório.</p>
           <ol>
-            <li>Acesse <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">github.com/settings/tokens</a>.</li>
-            <li>Clique em <strong>Generate new token</strong> &rarr; <strong>Generate new token (classic)</strong>.</li>
-            <li>Em <em>Note</em>, digite <code>KMORAIS CMS</code> e marque a caixa <strong>repo</strong>.</li>
-            <li>Clique em <strong>Generate token</strong> no final da página, copie o código <code>ghp_...</code> e cole aqui.</li>
+            <li>Acesse <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">a criação de tokens fine-grained</a>.</li>
+            <li>Escolha <code>abreumarcelo1994</code> como dono do recurso e limite o acesso ao repositório <code>kmorais</code>.</li>
+            <li>Em permissões do repositório, defina <strong>Contents: Read and write</strong>; mantenha as demais permissões no mínimo necessário.</li>
+            <li>Gere o token e cole-o aqui. O GitHub mostra o segredo uma única vez; não o compartilhe por mensagem.</li>
           </ol>
         </div>
 

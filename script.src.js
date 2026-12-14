@@ -420,7 +420,38 @@ if (socialCarousel) {
     ? cmsInstagramPosts
     : latestInstagramPosts;
 
-  socialCarousel.innerHTML = postsToRender.map((post, index) => `<a class="photo-card" href="${post.link || ''}" target="_blank" rel="noreferrer"><img src="${post.image || ''}" alt="${post.label || ''}" loading="lazy" onerror="this.onerror=null;this.src='${currentPortfolioCovers[index % currentPortfolioCovers.length]}'"><span>${post.label || ''} <b>&#8599;</b></span></a>`).join('');
+  const createSocialCard = (post, index) => {
+    const card = document.createElement('a');
+    card.className = 'photo-card';
+    const safeLink = window.normalizeLinkUrl(post?.link);
+    if (safeLink) {
+      card.href = safeLink;
+      card.target = '_blank';
+      card.rel = 'noopener noreferrer';
+    }
+
+    const fallbackImage = currentPortfolioCovers[index % currentPortfolioCovers.length];
+    const image = document.createElement('img');
+    image.alt = String(post?.label || '');
+    image.loading = 'lazy';
+    const normalizedImage = typeof post?.image === 'string'
+      ? normalizeImageUrl(post.image, 400)
+      : '';
+    const imageIsSafe = /^(?:https?:\/\/|blob:|data:image\/(?:gif|jpe?g|png|svg\+xml|webp);)/i.test(normalizedImage);
+    image.src = imageIsSafe ? normalizedImage : fallbackImage;
+    image.addEventListener('error', () => {
+      image.src = fallbackImage;
+    }, { once: true });
+
+    const label = document.createElement('span');
+    label.append(document.createTextNode(String(post?.label || '')));
+    const arrow = document.createElement('b');
+    arrow.textContent = '↗';
+    label.append(' ', arrow);
+    card.append(image, label);
+    return card;
+  };
+  socialCarousel.replaceChildren(...postsToRender.map(createSocialCard));
   const photoShell = socialCarousel.closest('.photo-carousel-shell');
   const socialProgress = photoShell?.nextElementSibling?.querySelector('.progress-track i');
   let socialMaxScroll = 0;

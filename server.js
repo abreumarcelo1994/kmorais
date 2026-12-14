@@ -23,6 +23,26 @@ const MIME_TYPES = {
   '.txt': 'text/plain; charset=utf-8'
 };
 
+function isAllowedLocalApiRequest(req, requireOrigin = false) {
+  let requestUrl;
+  try {
+    requestUrl = new URL(`http://${req.headers.host || ''}`);
+  } catch (err) {
+    return false;
+  }
+
+  if (!['localhost', '127.0.0.1'].includes(requestUrl.hostname)) return false;
+
+  const origin = req.headers.origin;
+  if (!origin) return !requireOrigin;
+  try {
+    const originUrl = new URL(origin);
+    return originUrl.protocol === 'http:' && originUrl.host === requestUrl.host;
+  } catch (err) {
+    return false;
+  }
+}
+
 function serveFile(req, res, filePath) {
   fs.stat(filePath, (err, stats) => {
     if (err || !stats.isFile()) {
@@ -47,8 +67,7 @@ function serveFile(req, res, filePath) {
         'Content-Range': `bytes ${start}-${end}/${totalSize}`,
         'Accept-Ranges': 'bytes',
         'Content-Length': chunkSize,
-        'Content-Type': contentType,
-        'Access-Control-Allow-Origin': req.headers.origin || '*'
+        'Content-Type': contentType
       });
 
       const stream = fs.createReadStream(filePath, { start, end });
@@ -71,7 +90,6 @@ function serveFile(req, res, filePath) {
       'Content-Type': contentType,
       'Content-Length': totalSize,
       'Cache-Control': cacheControl,
-      'Access-Control-Allow-Origin': req.headers.origin || '*',
       'X-Content-Type-Options': 'nosniff',
       'X-Frame-Options': 'SAMEORIGIN'
     });
@@ -84,11 +102,7 @@ function serveFile(req, res, filePath) {
 const server = http.createServer((req, res) => {
   // CORS Preflight
   if (req.method === 'OPTIONS') {
-    res.writeHead(204, {
-      'Access-Control-Allow-Origin': req.headers.origin || '*',
-      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-      'Access-Control-Allow-Headers': '*'
-    });
+    res.writeHead(204);
     res.end();
     return;
   }
@@ -98,11 +112,17 @@ const server = http.createServer((req, res) => {
 
   // Endpoint de salvamento direto no disco para desenvolvimento local
   if (req.method === 'POST' && pathname === '/api/save-content') {
+    if (!isAllowedLocalApiRequest(req, true)) {
+      res.writeHead(403, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Local same-origin request required' }));
+      return;
+    }
+
     let body = '';
     req.on('data', chunk => {
       body += chunk;
       if (body.length > 5 * 1024 * 1024) {
-        res.writeHead(413, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': req.headers.origin || '*' });
+        res.writeHead(413, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ error: 'Payload too large' }));
         req.destroy();
       }
@@ -112,15 +132,11 @@ const server = http.createServer((req, res) => {
         const parsed = JSON.parse(body);
         fs.writeFileSync(path.join(BASE_DIR, 'content.json'), JSON.stringify(parsed, null, 2), 'utf-8');
         res.writeHead(200, {
-          'Content-Type': 'application/json',
-          'Access-Control-Allow-Origin': req.headers.origin || '*'
+          'Content-Type': 'application/json'
         });
         res.end(JSON.stringify({ success: true, message: 'content.json salvo no disco!' }));
       } catch (err) {
-        res.writeHead(400, {
-          'Content-Type': 'application/json',
-          'Access-Control-Allow-Origin': req.headers.origin || '*'
-        });
+        res.writeHead(400, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ error: err.message }));
       }
     });
@@ -129,11 +145,17 @@ const server = http.createServer((req, res) => {
 
   // Endpoint para carregar configuracao local do GitHub sem comitar no repositorio
   if (req.method === 'GET' && pathname === '/api/github-config') {
+    if (!isAllowedLocalApiRequest(req)) {
+      res.writeHead(403, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Local same-origin request required' }));
+      return;
+    }
+
     const configPath = path.join(BASE_DIR, 'local-config.json');
     if (fs.existsSync(configPath)) {
       res.writeHead(200, {
         'Content-Type': 'application/json',
-        'Access-Control-Allow-Origin': req.headers.origin || '*'
+        'Cache-Control': 'no-store'
       });
       res.end(fs.readFileSync(configPath, 'utf8'));
       return;
@@ -148,8 +170,9 @@ const server = http.createServer((req, res) => {
   }
 
   // Prevenção de Path Traversal
-  let safePath = path.normalize(path.join(BASE_DIR, pathname));
-  if (!safePath.startsWith(BASE_DIR)) {
+  let safePath = path.resolve(BASE_DIR, `.${pathname}`);
+  const relativePath = path.relative(BASE_DIR, safePath);
+  if (relativePath === '..' || relativePath.startsWith(`..${path.sep}`) || path.isAbsolute(relativePath)) {
     res.writeHead(403, { 'Content-Type': 'text/plain' });
     res.end('403 Forbidden');
     return;
@@ -180,12 +203,16 @@ server.on('error', (err) => {
     console.log(`⚠️  Porta ${currentPort} já está em uso.`);
     currentPort += 1;
     console.log(`🔄 Tentando porta ${currentPort}...`);
-    server.listen(currentPort);
+    server.listen(currentPort, '127.0.0.1');
   } else {
     console.error('❌ Erro no servidor:', err);
     process.exit(1);
   }
 });
 
-server.listen(currentPort);
+if (require.main === module) {
+  server.listen(currentPort, '127.0.0.1');
+}
+
+module.exports = { isAllowedLocalApiRequest };
 
