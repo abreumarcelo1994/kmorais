@@ -409,6 +409,153 @@ function updateCategoryHtml(html, categories, brands = []) {
   return changed ? `<!DOCTYPE html>\n${parsed.documentElement.outerHTML}` : html;
 }
 
+function siteCopyValueFromElement(element) {
+  return element.children.length ? element.innerHTML.trim() : element.textContent.trim();
+}
+
+function extractSiteCopyDefaults(parsed) {
+  const copy = {};
+  parsed.querySelectorAll('[data-cms-copy]').forEach((element) => {
+    const key = element.dataset.cmsCopy;
+    if (!key || Object.prototype.hasOwnProperty.call(copy, key)) return;
+    const attribute = element.dataset.cmsCopyAttribute;
+    copy[key] = attribute ? element.getAttribute(attribute) || '' : siteCopyValueFromElement(element);
+  });
+
+  const schemaScript = parsed.querySelector('script[type="application/ld+json"]');
+  if (!schemaScript) return copy;
+
+  try {
+    const schema = JSON.parse(schemaScript.textContent || '{}');
+    const graph = Array.isArray(schema['@graph']) ? schema['@graph'] : [];
+    const entity = (type) => graph.find(item => item && item['@type'] === type);
+    const person = entity('Person');
+    const service = entity('ProfessionalService');
+    const website = entity('WebSite');
+    const faq = entity('FAQPage');
+    const breadcrumbs = entity('BreadcrumbList');
+    const video = entity('VideoObject');
+    const add = (key, value) => {
+      if (value !== undefined && value !== null) copy[key] = String(value);
+    };
+
+    add('schema.person.name', person?.name);
+    add('schema.person.jobTitle', person?.jobTitle);
+    add('schema.person.description', person?.description);
+    add('schema.person.city', person?.address?.addressLocality);
+    add('schema.person.region', person?.address?.addressRegion);
+    add('schema.person.country', person?.address?.addressCountry);
+    ['alternateName', 'knowsAbout'].forEach((property) => {
+      (person?.[property] || []).forEach((value, index) => {
+        add(`schema.person.${property}.${index + 1}`, value);
+      });
+    });
+
+    add('schema.service.name', service?.name);
+    add('schema.service.description', service?.description);
+    add('schema.service.city', service?.address?.addressLocality);
+    add('schema.service.region', service?.address?.addressRegion);
+    add('schema.service.country', service?.address?.addressCountry);
+    add('schema.service.areaCountry', service?.areaServed?.[0]?.name);
+    add('schema.service.areaCity', service?.areaServed?.[1]?.name);
+    add('schema.service.catalogName', service?.hasOfferCatalog?.name);
+    (service?.hasOfferCatalog?.itemListElement || []).forEach((offer, index) => {
+      add(`schema.service.offer.${index + 1}.name`, offer?.itemOffered?.name);
+      add(`schema.service.offer.${index + 1}.description`, offer?.itemOffered?.description);
+    });
+    add('schema.website.name', website?.name);
+    add('schema.website.description', website?.description);
+    (faq?.mainEntity || []).forEach((item, index) => {
+      add(`schema.faq.${index + 1}.question`, item?.name);
+      add(`schema.faq.${index + 1}.answer`, item?.acceptedAnswer?.text);
+    });
+    (breadcrumbs?.itemListElement || []).forEach((item, index) => {
+      add(`schema.breadcrumb.${index + 1}`, item?.name);
+    });
+    add('schema.video.name', video?.name);
+    add('schema.video.description', video?.description);
+  } catch (error) {
+    console.error('CMS: O Schema.org atual não pôde ser lido para montar os textos editáveis.', error);
+  }
+
+  return copy;
+}
+
+function updateSiteCopyHtml(html, copy) {
+  const parsed = new DOMParser().parseFromString(html, 'text/html');
+  const applyCopy = typeof window !== 'undefined' && window.kmApplySiteCopyToDocument;
+  if (typeof applyCopy !== 'function') {
+    throw new Error('O aplicador de textos do CMS não está disponível.');
+  }
+  const changed = applyCopy(copy, parsed);
+  return changed ? `<!DOCTYPE html>\n${parsed.documentElement.outerHTML}` : html;
+}
+
+function updateEditorialCopyBlock(text, content, startMarker, endMarker) {
+  const start = text.indexOf(startMarker);
+  const end = text.indexOf(endMarker, start + startMarker.length);
+  if (start < 0 || end < 0) throw new Error(`Marcadores de conteúdo editorial ausentes: ${startMarker}.`);
+
+  const excludedKeys = new Set(['image', 'video', 'poster', 'cover', 'href', 'link', 'url', 'id', 'updatedAt', 'whatsappLink']);
+  const entries = [];
+  const visit = (value, path) => {
+    if (Array.isArray(value)) {
+      value.forEach((item, index) => visit(item, [...path, String(index + 1)]));
+      return;
+    }
+    if (value && typeof value === 'object') {
+      Object.entries(value).forEach(([key, child]) => {
+        if (excludedKeys.has(key)) return;
+        visit(child, [...path, key]);
+      });
+      return;
+    }
+    if (typeof value !== 'string' || !value.trim() || /^data:|^idb:|^https?:\/\//i.test(value.trim())) return;
+    const label = path.join('.');
+    const safeValue = value.replace(/\r?\n/g, ' ').replace(/\|/g, '\\|').trim();
+    entries.push(`- **${label}**: ${safeValue}`);
+  };
+  visit(content, []);
+  const block = `${startMarker}\n${entries.join('\n')}\n${endMarker}`;
+  return `${text.slice(0, start)}${block}${text.slice(end + endMarker.length)}`;
+}
+
+function updateManifestCopy(text, copy) {
+  const manifest = JSON.parse(text);
+  const title = String(copy['schema.website.name'] || manifest.name || '').trim();
+  const shortName = title ? title.slice(0, 20) : String(manifest.short_name || '').trim();
+  const description = String(copy['seo.description'] || manifest.description || '').trim();
+  if (title) {
+    manifest.name = title;
+    manifest.short_name = shortName;
+  }
+  if (description) manifest.description = description;
+  return `${JSON.stringify(manifest, null, 2)}\n`;
+}
+
+function updateSitemapCopy(text, copy) {
+  const xml = new DOMParser().parseFromString(text, 'application/xml');
+  if (xml.getElementsByTagName('parsererror').length) throw new Error('O sitemap.xml atual não é XML válido.');
+  const sitemapNs = 'http://www.sitemaps.org/schemas/sitemap/0.9';
+  const videoNs = 'http://www.google.com/schemas/sitemap-video/1.1';
+  const lastmod = xml.getElementsByTagNameNS(sitemapNs, 'lastmod')[0];
+  const video = xml.getElementsByTagNameNS(videoNs, 'video')[0];
+  if (!lastmod) throw new Error('O sitemap.xml não contém um lastmod para sincronizar.');
+  if (!video) throw new Error('O sitemap.xml não contém um VideoObject para sincronizar os textos.');
+
+  lastmod.textContent = new Date(Date.now() - 3 * 60 * 60 * 1000)
+    .toISOString()
+    .replace(/\.\d{3}Z$/, '-03:00');
+
+  const title = video.getElementsByTagNameNS(videoNs, 'title')[0];
+  const description = video.getElementsByTagNameNS(videoNs, 'description')[0];
+  if (title && copy['schema.video.name']) title.textContent = copy['schema.video.name'];
+  if (description && copy['schema.video.description']) description.textContent = copy['schema.video.description'];
+
+  const serialized = new XMLSerializer().serializeToString(xml);
+  return serialized.startsWith('<?xml') ? serialized : `<?xml version="1.0" encoding="UTF-8"?>\n${serialized}`;
+}
+
 function updateLlmsCategories(llmsText, categories) {
   const startMarker = '<!-- KM_CMS_CATEGORIES_START -->';
   const endMarker = '<!-- KM_CMS_CATEGORIES_END -->';
@@ -869,8 +1016,15 @@ class KMAdminPanel {
     this.setupMediaModal();
     this.setupGitHubSync();
     this.setupJSONBackup();
+    this.setupSiteCopyEditor();
     this.updateGitHubWarningBar();
-    this.syncRemoteContentOnLoad();
+    this.siteCopyReadyPromise = this.syncRemoteContentOnLoad()
+      .then(() => this.loadPublicSiteCopyDefaults())
+      .catch((error) => {
+        this.siteCopyLoadError = error;
+        console.error('[Admin] Falha ao carregar o catálogo de textos públicos:', error);
+        this.showToast(`Não foi possível carregar o catálogo de textos: ${error.message}`, 'error');
+      });
   }
 
   updateGitHubWarningBar() {
@@ -921,6 +1075,182 @@ class KMAdminPanel {
     }
   }
 
+  async loadPublicSiteCopyDefaults() {
+    const response = await fetch(`index.html?_t=${Date.now()}`, { cache: 'no-store' });
+    if (!response.ok) throw new Error(`index.html respondeu ${response.status}.`);
+    const html = await response.text();
+    const parsed = new DOMParser().parseFromString(html, 'text/html');
+    const defaults = extractSiteCopyDefaults(parsed);
+
+    const currentCopy = window.kmCMS?.data?.siteCopy || {};
+    if (!window.kmCMS) throw new Error('O CMS não foi inicializado.');
+    window.kmCMS.data.siteCopy = { ...defaults, ...currentCopy };
+    await window.kmCMS.applyToPage();
+  }
+
+  setupSiteCopyEditor() {
+    if (this._siteCopyEditorDone) return;
+    this._siteCopyEditorDone = true;
+
+    const overlay = document.createElement('div');
+    overlay.id = 'admin-site-copy-modal';
+    overlay.className = 'admin-modal-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-labelledby', 'admin-site-copy-title');
+    overlay.innerHTML = `
+      <div class="admin-modal-card admin-copy-modal-card">
+        <div class="admin-modal-header">
+          <h3 id="admin-site-copy-title">Textos, SEO e FAQ</h3>
+          <button type="button" class="admin-modal-close" id="admin-site-copy-close" aria-label="Fechar editor de textos">&times;</button>
+        </div>
+        <p class="admin-copy-intro">Edite aqui os textos de interface, metadados de busca e conteúdo do Schema.org. As alterações só vão ao ar depois de clicar em “Salvar e Publicar”.</p>
+        <div id="admin-site-copy-fields" class="admin-copy-fields"></div>
+        <div class="admin-modal-actions">
+          <button type="button" id="admin-site-copy-cancel" class="admin-btn admin-btn-reset">Cancelar</button>
+          <button type="button" id="admin-site-copy-apply" class="admin-btn admin-btn-save">Aplicar alterações</button>
+        </div>
+      </div>`;
+    document.body.appendChild(overlay);
+
+    const fieldContainer = overlay.querySelector('#admin-site-copy-fields');
+    const close = () => overlay.classList.remove('is-open');
+    const markChanged = () => {
+      document.body.classList.add('has-unsaved-changes');
+      this.hasUnsavedChanges = true;
+    };
+    const fieldTranslations = {
+      seo: 'SEO e redes sociais',
+      schema: 'Schema.org e perguntas frequentes',
+      agencyStrip: 'Resumo profissional',
+      header: 'Cabeçalho',
+      nav: 'Navegação',
+      hero: 'Apresentação principal',
+      marquee: 'Faixa de especialidades',
+      brands: 'Marcas',
+      portfolio: 'Portfólio',
+      cases: 'Cases reais',
+      latest: 'Publicações recentes',
+      services: 'Serviços',
+      stats: 'Indicadores',
+      agency: 'Conteúdo para agências',
+      about: 'Sobre',
+      process: 'Processo',
+      form: 'Formulários',
+      contact: 'Contato',
+      modal: 'Modais de contato',
+      footer: 'Rodapé',
+      mobile: 'Ações mobile'
+    };
+    const wordTranslations = {
+      title: 'Título',
+      description: 'Descrição',
+      name: 'Nome',
+      question: 'Pergunta',
+      answer: 'Resposta',
+      label: 'Rótulo',
+      placeholder: 'Placeholder',
+      intro: 'Introdução',
+      cta: 'Botão',
+      jobTitle: 'Cargo',
+      city: 'Cidade',
+      region: 'Estado',
+      country: 'País',
+      previous: 'Anterior',
+      next: 'Próximo',
+      imageAlt: 'Texto alternativo da imagem',
+      siteName: 'Nome do site',
+      manifestName: 'Nome no manifesto PWA',
+      manifestShortName: 'Nome curto no manifesto PWA',
+      manifestDescription: 'Descrição no manifesto PWA'
+    };
+    const labelForKey = (key) => key.split('.').map((part) => {
+      if (/^\d+$/.test(part)) return part;
+      return wordTranslations[part] || part.replace(/([a-z])([A-Z])/g, '$1 $2');
+    }).join(' · ');
+
+    const renderFields = () => {
+      if (!fieldContainer || !window.kmCMS) return;
+      fieldContainer.replaceChildren();
+      const groups = new Map();
+      Object.entries(window.kmCMS.data.siteCopy || {}).sort(([a], [b]) => a.localeCompare(b)).forEach(([key, value]) => {
+        const groupKey = key.split('.')[0];
+        if (!groups.has(groupKey)) groups.set(groupKey, []);
+        groups.get(groupKey).push([key, value]);
+      });
+
+      groups.forEach((fields, groupKey) => {
+        const details = document.createElement('details');
+        details.className = 'admin-copy-group';
+        details.open = groupKey === 'seo';
+        const summary = document.createElement('summary');
+        summary.textContent = fieldTranslations[groupKey] || groupKey;
+        details.appendChild(summary);
+
+        fields.forEach(([key, value]) => {
+          const field = document.createElement('div');
+          field.className = 'admin-copy-field';
+          const label = document.createElement('label');
+          label.textContent = labelForKey(key);
+          const textarea = document.createElement('textarea');
+          textarea.rows = key.startsWith('schema.faq.') || key.endsWith('description') ? 3 : 2;
+          textarea.value = String(value ?? '');
+          textarea.dataset.siteCopyKey = key;
+          textarea.addEventListener('input', () => {
+            window.kmCMS.data.siteCopy[key] = textarea.value;
+            window.kmApplySiteCopyToDocument?.({ [key]: textarea.value }, document);
+            markChanged();
+          });
+          field.append(label, textarea);
+          details.appendChild(field);
+        });
+        fieldContainer.appendChild(details);
+      });
+    };
+
+    const open = async () => {
+      await this.siteCopyReadyPromise;
+      if (this.siteCopyLoadError) return;
+      if (!window.kmCMS) {
+        this.showToast('O CMS não está pronto para editar os textos.', 'error');
+        return;
+      }
+      this.siteCopyEditorHadUnsavedChanges = this.hasUnsavedChanges;
+      this.siteCopyEditorOriginal = JSON.parse(JSON.stringify(window.kmCMS.data.siteCopy || {}));
+      renderFields();
+      overlay.classList.add('is-open');
+      overlay.querySelector('textarea')?.focus();
+    };
+
+    const cancel = () => {
+      if (window.kmCMS && this.siteCopyEditorOriginal) {
+        window.kmCMS.data.siteCopy = this.siteCopyEditorOriginal;
+        window.kmApplySiteCopyToDocument?.(this.siteCopyEditorOriginal, document);
+      }
+      this.hasUnsavedChanges = Boolean(this.siteCopyEditorHadUnsavedChanges);
+      document.body.classList.toggle('has-unsaved-changes', this.hasUnsavedChanges);
+      close();
+    };
+
+    document.getElementById('admin-copy-editor-btn')?.addEventListener('click', open);
+    document.getElementById('admin-copy-editor-btn-mobile')?.addEventListener('click', () => {
+      const drawer = document.getElementById('admin-mobile-drawer');
+      if (drawer?.classList.contains('is-open')) {
+        document.getElementById('admin-mobile-menu-btn')?.click();
+      }
+      open();
+    });
+    overlay.querySelector('#admin-site-copy-close')?.addEventListener('click', cancel);
+    overlay.querySelector('#admin-site-copy-cancel')?.addEventListener('click', cancel);
+    overlay.querySelector('#admin-site-copy-apply')?.addEventListener('click', () => {
+      close();
+      this.showToast('Textos aplicados ao rascunho. Publique para atualizar o site.');
+    });
+    overlay.addEventListener('click', (event) => {
+      if (event.target === overlay) cancel();
+    });
+  }
+
   setupEditableElements() {
     if (this._editableDone) return;
     this._editableDone = true;
@@ -941,33 +1271,52 @@ class KMAdminPanel {
       '#contact-title', '.contact-note-item a'
     ];
 
+    const editableElements = new Set();
     textSelectors.forEach((selector) => {
-      document.querySelectorAll(selector).forEach((el) => {
-        el.setAttribute('contenteditable', 'true');
-        el.setAttribute('spellcheck', 'false');
-        el.setAttribute('data-editable', 'text');
-        el.addEventListener('input', () => {
-          document.body.classList.add('has-unsaved-changes');
-          this.hasUnsavedChanges = true;
-          if (el.matches('.category-head h3')) {
-            const categoryId = el.closest('[data-category]')?.dataset.category;
-            const filterButton = Array.from(document.querySelectorAll('[data-filter]'))
-              .find(button => button.dataset.filter === categoryId);
-            const filterLabel = filterButton?.querySelector('.filter-text');
-            if (filterLabel) filterLabel.textContent = el.textContent.trim();
-            else if (filterButton) filterButton.textContent = el.textContent.trim();
-          }
-        });
-        el.addEventListener('click', (e) => {
-          if (el.tagName === 'A') e.preventDefault();
-        });
-        el.addEventListener('paste', (e) => {
-          e.preventDefault();
-          const text = (e.originalEvent || e).clipboardData.getData('text/plain');
-          document.execCommand('insertText', false, text);
-          document.body.classList.add('has-unsaved-changes');
-          this.hasUnsavedChanges = true;
-        });
+      document.querySelectorAll(selector).forEach((element) => editableElements.add(element));
+    });
+    document.querySelectorAll('[data-cms-copy]:not([data-cms-copy-attribute])').forEach((element) => {
+      if (!element.closest('[aria-hidden="true"]')) editableElements.add(element);
+    });
+
+    editableElements.forEach((el) => {
+      el.setAttribute('contenteditable', 'true');
+      el.setAttribute('spellcheck', 'false');
+      el.setAttribute('data-editable', 'text');
+      el.addEventListener('input', () => {
+        document.body.classList.add('has-unsaved-changes');
+        this.hasUnsavedChanges = true;
+        const key = el.dataset.cmsCopy;
+        if (key && window.kmCMS) {
+          window.kmCMS.data.siteCopy = window.kmCMS.data.siteCopy || {};
+          window.kmCMS.data.siteCopy[key] = siteCopyValueFromElement(el);
+          document.querySelectorAll('[data-cms-copy]').forEach((peer) => {
+            if (peer === el || peer.dataset.cmsCopy !== key || peer.dataset.cmsCopyAttribute) return;
+            peer.innerHTML = window.kmApplySiteCopyToDocument
+              ? sanitizeHtml(window.kmCMS.data.siteCopy[key])
+              : el.innerHTML;
+          });
+        }
+        if (el.matches('.category-head h3')) {
+          const categoryId = el.closest('[data-category]')?.dataset.category;
+          const filterButton = Array.from(document.querySelectorAll('[data-filter]'))
+            .find(button => button.dataset.filter === categoryId);
+          const filterLabel = filterButton?.querySelector('.filter-text');
+          if (filterLabel) filterLabel.textContent = el.textContent.trim();
+          else if (filterButton) filterButton.textContent = el.textContent.trim();
+        }
+      });
+      el.addEventListener('click', (e) => {
+        if (el.closest('a')) e.preventDefault();
+      });
+      el.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const text = (e.originalEvent || e).clipboardData.getData('text/plain');
+        document.execCommand('insertText', false, text);
+        document.body.classList.add('has-unsaved-changes');
+        this.hasUnsavedChanges = true;
+        const key = el.dataset.cmsCopy;
+        if (key && window.kmCMS) window.kmCMS.data.siteCopy[key] = siteCopyValueFromElement(el);
       });
     });
   }
@@ -2022,8 +2371,19 @@ class KMAdminPanel {
     }
     const contactWaLink = contactWaUrl?.href;
 
+    const siteCopy = { ...(window.kmCMS?.data?.siteCopy || {}) };
+    const collectedCopyKeys = new Set();
+    document.querySelectorAll('[data-cms-copy]:not([data-cms-copy-attribute])').forEach((element) => {
+      if (element.closest('[aria-hidden="true"]')) return;
+      const key = element.dataset.cmsCopy;
+      if (!key || collectedCopyKeys.has(key)) return;
+      collectedCopyKeys.add(key);
+      siteCopy[key] = siteCopyValueFromElement(element);
+    });
+
     return {
       updatedAt: new Date().toISOString(),
+      siteCopy,
       hero: {
         eyebrow: heroEyebrow,
         title: heroTitle,
@@ -2064,23 +2424,40 @@ class KMAdminPanel {
     try {
       const branch = cfg.branch || 'main';
       const categories = contentToSave.categories || defaultCMSContent.categories;
+      const copy = contentToSave.siteCopy || {};
       const [remoteContentText, ...documentTexts] = await Promise.all([
         fetchGitHubTextFile(cfg, cfg.path || 'content.json', branch),
-        ...['index.html', 'admin.html', 'llms.txt', 'sitemap.xml'].map(path => fetchGitHubTextFile(cfg, path, branch))
+        ...['index.html', 'admin.html', 'llms.txt', 'sitemap.xml', 'README.md', 'site.webmanifest'].map(path => fetchGitHubTextFile(cfg, path, branch))
       ]);
       const remoteContent = JSON.parse(remoteContentText);
       const previousBrands = Array.isArray(remoteContent.brandsList) ? remoteContent.brandsList : [];
-      const documentPaths = ['index.html', 'admin.html', 'llms.txt', 'sitemap.xml'];
+      const documentPaths = ['index.html', 'admin.html', 'llms.txt', 'sitemap.xml', 'README.md', 'site.webmanifest'];
       const documents = await Promise.all(documentPaths.map(async path => ({
         path,
         content: documentTexts[documentPaths.indexOf(path)]
       })));
       const original = Object.fromEntries(documents.map(file => [file.path, file.content]));
+      const indexWithCategories = updateCategoryHtml(original['index.html'], categories, contentToSave.brandsList || []);
+      const adminWithCategories = updateCategoryHtml(original['admin.html'], categories, contentToSave.brandsList || []);
+      const llmsWithContent = updateEditorialCopyBlock(
+        updateLlmsBrands(updateLlmsCategories(original['llms.txt'], categories), contentToSave.brandsList || [], previousBrands),
+        contentToSave,
+        '<!-- KM_CMS_COPY_START -->',
+        '<!-- KM_CMS_COPY_END -->'
+      );
+      const readmeWithContent = updateEditorialCopyBlock(
+        original['README.md'],
+        contentToSave,
+        '<!-- KM_CMS_COPY_START -->',
+        '<!-- KM_CMS_COPY_END -->'
+      );
       const updated = [
-        { path: 'index.html', content: updateCategoryHtml(original['index.html'], categories, contentToSave.brandsList || []) },
-        { path: 'admin.html', content: updateCategoryHtml(original['admin.html'], categories, contentToSave.brandsList || []) },
-        { path: 'llms.txt', content: updateLlmsBrands(updateLlmsCategories(original['llms.txt'], categories), contentToSave.brandsList || [], previousBrands) },
-        { path: 'sitemap.xml', content: updateSitemapCategories(original['sitemap.xml'], categories, contentToSave.brandsList || []) }
+        { path: 'index.html', content: updateSiteCopyHtml(indexWithCategories, copy) },
+        { path: 'admin.html', content: updateSiteCopyHtml(adminWithCategories, copy) },
+        { path: 'llms.txt', content: llmsWithContent },
+        { path: 'sitemap.xml', content: updateSitemapCopy(updateSitemapCategories(original['sitemap.xml'], categories, contentToSave.brandsList || []), copy) },
+        { path: 'README.md', content: readmeWithContent },
+        { path: 'site.webmanifest', content: updateManifestCopy(original['site.webmanifest'], copy) }
       ].filter(file => file.content !== original[file.path]);
 
       const files = [
@@ -2099,7 +2476,12 @@ class KMAdminPanel {
   }
 
   async saveAllChanges() {
+    await this.siteCopyReadyPromise;
     if (this.isSaving) return false;
+    if (this.siteCopyLoadError) {
+      this.showToast('Não foi possível carregar os textos do site. Recarregue o painel antes de publicar.', 'error');
+      return false;
+    }
     this.isSaving = true;
 
     const saveBtn = document.getElementById('admin-save-btn');

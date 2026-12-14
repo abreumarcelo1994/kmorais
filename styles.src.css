@@ -335,6 +335,7 @@ h1 em, h2 em { font-family: Georgia, serif; font-weight: 400; color: var(--coral
   color: var(--ink);
 }
 .hero-caption span { color: var(--coral-text); margin-right: 8px; font-weight: 700; }
+.hero-caption .hero-caption-copy { color: var(--ink); margin-right: 0; font-weight: 500; }
 .hero-specs { position: absolute; right: 0; bottom: -24px; display: flex; gap: 12px; color: var(--muted); font: 8px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 .hero-scroll { display: none; }
 .scroll-line { width: 47px; height: 1px; background: var(--coral); }

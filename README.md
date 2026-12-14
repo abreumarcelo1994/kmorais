@@ -17,7 +17,7 @@ O projeto usa uma arquitetura estática moderna (Jamstack), sem backend de hospe
 - **Frontend Core**: HTML5 Semântico, CSS3 Moderno (Custom Properties, Grid, Flexbox, `content-visibility: auto`), JavaScript Puro (ES6+ modular).
 - **Player de Vídeo Customizado**: Player proprietário minimalista com ativação em qualquer canto, controle de volume retrátil horizontal, início mudo nativo e `preload="none"` em vitrines para zerar o consumo inicial de banda. As setas dos carrosséis aparecem somente quando há conteúdo rolável e ficam desativadas nos limites; telas touch mantêm a navegação por gesto.
 - **Contato via WhatsApp**: Todos os links de atendimento abrem com uma mensagem inicial contextualizada. A sincronização de telefone pelo CMS preserva o texto específico de cada botão.
-- **Painel Administrativo (CMS)**: Sistema de edição visual in-browser (`admin.html`) protegido por senha, com publicação online antes do cache local. Categorias usam IDs estáveis em `content.json`; filtros, títulos, `index.html`, `admin.html`, `llms.txt` e `sitemap.xml` são sincronizados no mesmo commit. Imagens usam URLs imutáveis do GitHub Raw e só são aplicadas após validação; vídeos de até 32 MiB usam Git Data API e continuam no GitHub Pages.
+- **Painel Administrativo (CMS)**: Sistema de edição visual in-browser (`admin.html`) protegido por senha, com publicação online antes do cache local. Categorias usam IDs estáveis em `content.json`; textos visíveis, SEO, Schema.org, formulários e FAQ podem ser editados no painel. `index.html`, `admin.html`, `llms.txt`, `README.md`, `sitemap.xml` e `site.webmanifest` são sincronizados no mesmo commit. Imagens usam URLs imutáveis do GitHub Raw e só são aplicadas após validação; vídeos de até 32 MiB usam Git Data API e continuam no GitHub Pages.
 - **Servidor de Desenvolvimento Local**: Node.js com suporte completo a **HTTP 206 Range Requests** em `server.js` para streaming contínuo de vídeos MP4.
 
 ---
@@ -105,7 +105,7 @@ O servidor iniciará por padrão na porta 3000 (com detecção automática e fal
 
 ## 6. Painel CMS Visual e Governança de Conteúdo
 
-O projeto possui um editor visual in-browser (`admin.html`) para gerenciamento de textos, mídias e cases diretamente na tela, com persistência na base `content.json` e sincronização via GitHub API.
+O projeto possui um editor visual in-browser (`admin.html`) para gerenciamento de textos, SEO/Schema, formulários, FAQ, mídias e cases diretamente na tela, com persistência na base `content.json` e sincronização via GitHub API. Um editor agrupado também permite revisar textos de metadados e dados estruturados que não aparecem no corpo da página.
 
 ### Governança & Segurança de Acesso
 - **Autenticação Criptográfica**: O acesso administrativo é protegido por senha com hashing criptográfico SHA-256 e salt, além de proteção nativa contra ataques de força bruta (rate limiting com bloqueio temporário após tentativas incorretas).
@@ -138,3 +138,288 @@ git push origin main
 - **TikTok**: [@kellymoraiso](https://www.tiktok.com/@kellymoraiso)
 
 *© 2026 Kelly Morais UGC. Todos os direitos reservados.*
+
+## Conteúdo editorial sincronizado
+Este bloco é atualizado pelo CMS junto com o conteúdo publicado.
+<!-- KM_CMS_COPY_START -->
+- **hero.eyebrow**: KELLY MORAIS · CREATOR + MARKETING
+- **hero.title**: Vìdeos que<br><em>parece conversa</em><br>e gera ação.
+- **hero.text**: UGC com a autenticidade de uma mãe real, a visão de quem fez marketing de e-commerce e o roteiro que uma campanha precisa para performar.
+- **hero.sticker**: a vibe que<br><strong>para o scroll</strong>
+- **brandsTitle**: Grandes marcas <em>confiam.</em>
+- **brandsList.1.name**: Dove
+- **brandsList.2.name**: Fox Cycles
+- **brandsList.3.name**: Seda
+- **brandsList.4.name**: Kibon
+- **brandsList.5.name**: Omo
+- **brandsList.6.name**: Avon
+- **brandsList.7.name**: Kopenhagen
+- **brandsList.8.name**: Cif
+- **brandsList.9.name**: Pantene
+- **brandsList.10.name**: Eudora
+- **brandsList.11.name**: Mercado Livre
+- **brandsList.12.name**: Sensodyne
+- **brandsList.13.name**: Secret
+- **brandsList.14.name**: Upseller ERP
+- **portfolioTitle**: Cases que<br><em>fazem vender.</em>
+- **portfolioIntro**: Do roteiro ao video final, cada entrega nasce alinhada ao objetivo da marca: conectar, explicar ou converter.
+- **categories.1.name**: Automotivo
+- **categories.1.description**: produto em uso, sem enrolacao
+- **categories.2.name**: Tech
+- **categories.2.description**: explicacao simples, desejo imediato
+- **categories.3.name**: Casa & Decor
+- **categories.3.description**: detalhes que fazem sentir
+- **categories.4.name**: Maternidade
+- **categories.4.description**: vida real que gera confianca
+- **categories.5.name**: Beleza & Autocuidado
+- **categories.5.description**: textura, rotina e resultado
+- **categories.6.name**: Marketplace & Ads
+- **categories.6.description**: video curto com foco no produto
+- **portfolioVideos.1.label**: get ready with me
+- **portfolioVideos.2.label**: unboxing & teste
+- **portfolioVideos.3.label**: rotina de cuidados
+- **portfolioVideos.4.label**: review sincera
+- **portfolioVideos.5.label**: antes & depois
+- **portfolioVideos.6.label**: look do dia
+- **portfolioVideos.7.label**: provador real
+- **portfolioVideos.8.label**: street style
+- **portfolioVideos.9.label**: unboxing fashion
+- **portfolioVideos.10.label**: styling tip
+- **portfolioVideos.11.label**: receita rapida
+- **portfolioVideos.12.label**: experiencia de marca
+- **portfolioVideos.13.label**: meal prep
+- **portfolioVideos.14.label**: food review
+- **portfolioVideos.15.label**: diario de sabores
+- **portfolioVideos.16.label**: rotina com bebe
+- **portfolioVideos.17.label**: produto em familia
+- **portfolioVideos.18.label**: insight organico
+- **portfolioVideos.19.label**: storytelling real
+- **portfolioVideos.20.label**: unboxing + pov
+- **portfolioVideos.21.label**: transicao capilar
+- **portfolioVideos.22.label**: review sincera
+- **portfolioVideos.23.label**: unboxing
+- **portfolioVideos.24.label**: formato sensorial
+- **portfolioVideos.25.label**: rotina de cuidados
+- **portfolioVideos.26.label**: foco em conversao
+- **portfolioVideos.27.label**: roteiro para ads
+- **portfolioVideos.28.label**: marketplace trends
+- **portfolioVideos.29.label**: demonstracao
+- **portfolioVideos.30.label**: clips para campanha
+- **realCases.1.tag**: 01 / Instagram Reel
+- **realCases.1.title**: Conteudo com cara de rotina
+- **realCases.1.desc**: Para aproximar produto e audiencia sem perder naturalidade.
+- **realCases.2.tag**: 02 / Instagram Reel
+- **realCases.2.title**: Creator + CLT
+- **realCases.2.desc**: A vida real como contexto para uma historia que conecta.
+- **realCases.3.tag**: 03 / Collab de marca
+- **realCases.3.title**: Conteudo para negocio real
+- **realCases.3.desc**: Quando a creator entra na conversa oficial da marca.
+- **realCases.4.tag**: 04 / TikTok
+- **realCases.4.title**: Rotina, maternidade e dicas
+- **realCases.4.desc**: 31K pessoas acompanhando conteudo que informa e acolhe.
+- **servicesTitle**: Conteudo para<br><em>cada objetivo.</em>
+- **servicesList.1.title**: Videos para Ads
+- **servicesList.1.text**: Roteiro alinhado ao objetivo da campanha, com gancho, prova e CTA.
+- **servicesList.2.title**: Marketplace
+- **servicesList.2.text**: Videos curtos, diretos e demonstrativos para apresentar produtos e vender mais.
+- **servicesList.3.title**: Live Shop
+- **servicesList.3.text**: Conteudo nativo e demonstrativo para aproximar produto, creator e compra.
+- **servicesList.4.title**: Pacote para agencia
+- **servicesList.4.text**: Roteiros, variacoes de hook, gravacao e entregas organizadas para seus clientes.
+- **about.title**: A amiga que<br>seu público <em>estava procurando.</em>
+- **about.bio**: Tenho 26 anos, moro em São Paulo e sou formada em Marketing. Sou mãe, trabalho no marketing de um e-commerce e crio conteúdo com uma linguagem leve, real e sem performar.
+- **contact.title**: Tem uma ideia?<br><em>Vamos tirar do papel.</em>
+- **contact.email**: marketing.kellymorais@gmail.com
+- **contact.whatsapp**: +55 11 95636-7834
+- **siteCopy.seo.description**: Kelly Morais é criadora UGC em São Paulo. Vídeos autênticos para Ads, Marketplace, Live Shop, Reels e TikTok com estratégia de e-commerce e roteiro focado em conversão.
+- **siteCopy.seo.keywords**: UGC Creator, Kelly Morais, criadora UGC São Paulo, vídeos para TikTok Ads, Reels para marcas, User Generated Content Brasil, Live Commerce, marketing e-commerce, criador de conteúdo UGC, Dove, FOX Cycles
+- **siteCopy.seo.author**: Kelly Morais
+- **siteCopy.seo.og.siteName**: Kelly Morais UGC
+- **siteCopy.seo.og.title**: Kelly Morais \| UGC Creator em São Paulo · Vídeos para Ads, Reels e TikTok
+- **siteCopy.seo.og.description**: Conteúdo UGC autêntico com visão de e-commerce e roteiro focado em conversão. Formatos verticais para Meta Ads, TikTok Ads e Live Commerce.
+- **siteCopy.seo.og.imageAlt**: Kelly Morais - UGC Creator e Estratégia de Conteúdo em São Paulo
+- **siteCopy.seo.twitter.title**: Kelly Morais \| UGC Creator em São Paulo · Vídeos para Ads, Reels e TikTok
+- **siteCopy.seo.twitter.description**: Conteúdo UGC autêntico com visão de e-commerce e roteiro focado em conversão para marcas e agências.
+- **siteCopy.seo.title**: Kelly Morais \| UGC Creator para marcas e agências em São Paulo
+- **siteCopy.brand.ariaLabel**: KMORAIS inicio
+- **siteCopy.header.status**: disponivel para novos projetos
+- **siteCopy.nav.mainAria**: Navegacao principal
+- **siteCopy.nav.brands**: Marcas
+- **siteCopy.nav.work**: Trabalhos
+- **siteCopy.nav.cases**: Cases
+- **siteCopy.nav.services**: Serviços
+- **siteCopy.nav.about**: Sobre
+- **siteCopy.nav.process**: Processo
+- **siteCopy.nav.headerCta**: Vamos criar
+- **siteCopy.nav.openMenu**: Abrir menu
+- **siteCopy.nav.mobileAria**: Navegação mobile
+- **siteCopy.nav.closeMenu**: Fechar menu
+- **siteCopy.nav.mobileCta**: Vamos criar juntas
+- **siteCopy.hero.workCta**: Ver meu trabalho
+- **siteCopy.hero.contactCta**: Falar sobre um projeto
+- **siteCopy.hero.frameLabel**: gravando ideias
+- **siteCopy.hero.caption**: conteudo que<br>tem presenca
+- **siteCopy.hero.spec.city**: São Paulo
+- **siteCopy.hero.spec.format**: Vídeos 9:16
+- **siteCopy.hero.spec.goal**: Foco em Conversão
+- **siteCopy.hero.scroll**: rola pra ver
+- **siteCopy.marquee.ads**: ugc para ads
+- **siteCopy.marquee.live**: live shop
+- **siteCopy.marquee.aesthetic**: aesthetic real
+- **siteCopy.marquee.creator**: mãe + creator
+- **siteCopy.marquee.hook**: hook que converte
+- **siteCopy.marquee.real**: sem filtro
+- **siteCopy.marquee.sells**: conteúdo que vende
+- **siteCopy.marquee.economy**: creator economy
+- **siteCopy.agencyStrip.label**: kelly morais / creator system
+- **siteCopy.agencyStrip.strategy**: 01 Estratégia
+- **siteCopy.agencyStrip.script**: 02 Roteiro
+- **siteCopy.agencyStrip.production**: 03 Produção
+- **siteCopy.agencyStrip.conversion**: 04 Conversão
+- **siteCopy.brands.eyebrow**: confiança & repertório
+- **siteCopy.portfolio.eyebrow**: selecao de trabalhos
+- **siteCopy.portfolio.filterAria**: Filtrar trabalhos por nicho
+- **siteCopy.portfolio.filterAll**: Todos
+- **siteCopy.portfolio.previous**: Ver videos anteriores
+- **siteCopy.portfolio.next**: Ver proximos videos
+- **siteCopy.portfolio.carouselHint**: arraste para explorar
+- **siteCopy.portfolio.carouselCountWord**: videos
+- **siteCopy.cases.eyebrow**: conteudo publicado
+- **siteCopy.cases.title**: Cases que<br><em>saem da tela.</em>
+- **siteCopy.cases.intro**: Uma selecao de conteudos reais publicados no Instagram e no TikTok. A campanha pode ser criada para a marca ou para o perfil.
+- **siteCopy.cases.action**: Ver conteúdo
+- **siteCopy.cases.profileAction**: Ver perfil
+- **siteCopy.cases.proofLabel**: presença digital
+- **siteCopy.cases.proofChannels**: Instagram + TikTok
+- **siteCopy.cases.proofText**: um ecossistema para marcas que querem parecer humanas.
+- **siteCopy.latest.eyebrow**: diário visual
+- **siteCopy.latest.title**: O que está<br><em>no ar agora.</em>
+- **siteCopy.latest.intro**: Uma curadoria das publicações mais recentes do Instagram. Clique em qualquer foto para ver o post original.
+- **siteCopy.latest.previous**: Ver fotos anteriores
+- **siteCopy.latest.next**: Ver próximas fotos
+- **siteCopy.latest.handle**: instagram / @kemoraiso
+- **siteCopy.latest.profileLink**: ver perfil completo
+- **siteCopy.services.eyebrow**: formatos de entrega
+- **siteCopy.services.intro**: Escolha o formato ou misture tudo. Cada pacote pode ser adaptado ao momento da sua marca.
+- **siteCopy.services.cta**: Quero esse formato
+- **siteCopy.stats.tiktokFollowers**: 31k+
+- **siteCopy.stats.tiktokFollowersLabel**: seguidores no TikTok
+- **siteCopy.stats.tiktokLikes**: 821k
+- **siteCopy.stats.tiktokLikesLabel**: curtidas no TikTok
+- **siteCopy.stats.instagramFollowers**: 818
+- **siteCopy.stats.instagramFollowersLabel**: seguidores no Instagram
+- **siteCopy.agency.eyebrow**: para agências e times de marketing
+- **siteCopy.agency.title**: Sua ideia chega.<br><em>Eu faço acontecer.</em>
+- **siteCopy.agency.description**: Você traz o briefing, eu entro com repertório, roteiro, presença em câmera e uma entrega pronta para campanha. Um apoio criativo que entende prazo, objetivo e linguagem de marca.
+- **siteCopy.agency.cta**: Montar um briefing
+- **siteCopy.agency.item.script**: roteiro com hook
+- **siteCopy.agency.item.scale**: conteúdo em escala
+- **siteCopy.agency.item.variants**: variações para teste
+- **siteCopy.agency.item.delivery**: entrega organizada
+- **siteCopy.about.eyebrow**: quem está por trás
+- **siteCopy.about.cta**: Falar com a Kelly
+- **siteCopy.images.aboutAlt**: Retrato da Kelly Morais
+- **siteCopy.process.eyebrow**: como a gente trabalha
+- **siteCopy.process.title**: Do briefing ao<br><em>post.</em>
+- **siteCopy.process.intro**: Do roteiro à câmera. Do hook à entrega. Cada etapa pensada para gerar resultado real para a sua marca.
+- **siteCopy.process.step1.title**: Briefing
+- **siteCopy.process.step1.description**: Entendo produto, público e objetivo para desenhar um ângulo certeiro para a marca.
+- **siteCopy.process.step2.title**: Roteiro
+- **siteCopy.process.step2.description**: Organizo a narrativa com hook nos primeiros 3s, demonstração e CTA autêntico.
+- **siteCopy.process.step3.title**: Entrega
+- **siteCopy.process.step3.description**: Gravo em alta definição, edito e entrego o conteúdo pronto para rodar nos anúncios.
+- **siteCopy.contact.eyebrow**: vamos conversar
+- **siteCopy.form.name.label**: seu nome
+- **siteCopy.form.name.placeholder**: Como posso te chamar?
+- **siteCopy.form.company.label**: empresa ou agência
+- **siteCopy.form.company.placeholder**: Nome da empresa
+- **siteCopy.form.email.label**: seu e-mail
+- **siteCopy.form.email.placeholder**: para eu te responder
+- **siteCopy.form.message.label**: o que você precisa?
+- **siteCopy.form.message.placeholder**: Conta um pouco sobre a campanha
+- **siteCopy.form.submit**: Enviar briefing
+- **siteCopy.contact.whatsappAria**: Conversar no WhatsApp
+- **siteCopy.contact.whatsappLabel**: Conversar no WhatsApp
+- **siteCopy.contact.emailAria**: Enviar por E-mail
+- **siteCopy.contact.emailLabel**: Enviar por E-mail
+- **siteCopy.contact.instagramAria**: Acompanhar no Instagram
+- **siteCopy.contact.instagramLabel**: Instagram Oficial
+- **siteCopy.contact.instagramHandle**: @kemoraiso
+- **siteCopy.contact.floatWhatsappAria**: Falar com Kelly pelo WhatsApp
+- **siteCopy.contact.whatsappButton**: WhatsApp
+- **siteCopy.modal.close**: Fechar popup
+- **siteCopy.modal.contact.title**: Vamos criar juntas?
+- **siteCopy.modal.contact.intro**: Escolha o canal mais ágil para conversar sobre a sua marca ou campanha.
+- **siteCopy.modal.contact.whatsapp**: Falar no WhatsApp
+- **siteCopy.modal.contact.whatsappNote**: Resposta rápida · +55 11 95636-7834
+- **siteCopy.modal.contact.email**: Enviar briefing por e-mail
+- **siteCopy.modal.contact.emailNote**: Preencha e receba proposta personalizada
+- **siteCopy.modal.contact.emailFooterLabel**: ou escreva para:
+- **siteCopy.modal.form.back**: ← Voltar opções
+- **siteCopy.modal.form.tag**: briefing rápido
+- **siteCopy.modal.form.title**: Envie seu projeto
+- **siteCopy.modal.form.intro**: Preencha os dados e receba um retorno com ideias e valores.
+- **siteCopy.footer.instagram**: Instagram da Kelly Morais
+- **siteCopy.footer.tiktok**: TikTok da Kelly Morais
+- **siteCopy.footer.whatsapp**: WhatsApp
+- **siteCopy.footer.email**: E-mail / Enviar briefing
+- **siteCopy.footer.copyright**: © 2026 KELLY MORAIS UGC
+- **siteCopy.mobile.ariaLabel**: Ações rápidas no celular
+- **siteCopy.mobile.whatsappAria**: Falar no WhatsApp
+- **siteCopy.mobile.whatsapp**: WhatsApp
+- **siteCopy.mobile.proposalAria**: Pedir proposta ou briefing
+- **siteCopy.mobile.proposal**: Pedir Proposta
+- **siteCopy.mobile.videosAria**: Ver vídeos do portfólio
+- **siteCopy.mobile.videos**: Vídeos
+- **siteCopy.schema.person.name**: Kelly Morais
+- **siteCopy.schema.person.jobTitle**: UGC Creator & Especialista em Marketing de E-commerce
+- **siteCopy.schema.person.description**: Criadora de conteúdo UGC (User Generated Content) autêntico para marcas e agências em São Paulo. Especialista em vídeos para Meta Ads, TikTok Ads, Marketplace e Reels.
+- **siteCopy.schema.person.city**: São Paulo
+- **siteCopy.schema.person.region**: SP
+- **siteCopy.schema.person.country**: BR
+- **siteCopy.schema.person.alternateName.1**: Kelly Morais UGC
+- **siteCopy.schema.person.alternateName.2**: Kelly Morais Creator
+- **siteCopy.schema.person.knowsAbout.1**: User Generated Content (UGC)
+- **siteCopy.schema.person.knowsAbout.2**: Social Video Marketing
+- **siteCopy.schema.person.knowsAbout.3**: Meta Ads
+- **siteCopy.schema.person.knowsAbout.4**: TikTok Ads
+- **siteCopy.schema.person.knowsAbout.5**: E-commerce Marketing
+- **siteCopy.schema.person.knowsAbout.6**: Live Shop & Live Commerce
+- **siteCopy.schema.person.knowsAbout.7**: Roteiro Publicitário
+- **siteCopy.schema.person.knowsAbout.8**: Maternidade e Vida Real
+- **siteCopy.schema.person.knowsAbout.9**: Reviews e Unboxing
+- **siteCopy.schema.service.name**: Kelly Morais UGC
+- **siteCopy.schema.service.description**: Produção de vídeos UGC com estratégia, roteiro e linguagem real para marcas e agências. Entregas em formato vertical 9:16 para anúncios e redes sociais.
+- **siteCopy.schema.service.city**: São Paulo
+- **siteCopy.schema.service.region**: SP
+- **siteCopy.schema.service.country**: BR
+- **siteCopy.schema.service.catalogName**: Serviços de Criação UGC
+- **siteCopy.schema.service.areaCountry**: Brasil
+- **siteCopy.schema.service.areaCity**: São Paulo
+- **siteCopy.schema.service.offer.1.name**: Vídeos UGC para Ads
+- **siteCopy.schema.service.offer.1.description**: Vídeos com hooks fortes nos primeiros 3 segundos para campanhas no Meta Ads e TikTok Ads.
+- **siteCopy.schema.service.offer.2.name**: Vídeos para Marketplace e E-commerce
+- **siteCopy.schema.service.offer.2.description**: Demonstração e reviews de produtos para Mercado Livre, Shopee, Amazon e lojas online.
+- **siteCopy.schema.service.offer.3.name**: Live Shop & Live Commerce
+- **siteCopy.schema.service.offer.3.description**: Apresentação ao vivo de produtos com engajamento e incentivo a compras em tempo real.
+- **siteCopy.schema.service.offer.4.name**: Pacotes Recorrentes para Agências
+- **siteCopy.schema.service.offer.4.description**: Produção mensal de lotes de vídeos verticais prontos para campanhas de múltiplos clientes.
+- **siteCopy.schema.website.name**: Kelly Morais UGC
+- **siteCopy.schema.website.description**: Portfólio oficial de vídeos UGC, campanhas e parcerias de Kelly Morais.
+- **siteCopy.schema.faq.1.question**: Quem é Kelly Morais e o que ela faz?
+- **siteCopy.schema.faq.1.answer**: Kelly Morais é criadora de conteúdo UGC (User Generated Content) e profissional de marketing em São Paulo. Produz vídeos com autenticidade, visão de e-commerce e roteiros focados em conversão para marcas e agências.
+- **siteCopy.schema.faq.2.question**: Quais tipos de vídeo UGC a Kelly Morais produz?
+- **siteCopy.schema.faq.2.answer**: Ela produz vídeos para anúncios pagos (Meta Ads e TikTok Ads), demonstrações para marketplaces (Shopee, Mercado Livre, Amazon), vídeos orgânicos para Reels e TikTok, além de atuar como apresentadora de Live Commerce.
+- **siteCopy.schema.faq.3.question**: Com quais marcas a Kelly Morais já trabalhou?
+- **siteCopy.schema.faq.3.answer**: Kelly já produziu conteúdos e campanhas para marcas como Dove, Fox Cycles, Seda, Kibon, Omo, Avon, Kopenhagen, Cif, Pantene, Eudora, Mercado Livre, Sensodyne, Secret e UpSeller ERP.
+- **siteCopy.schema.faq.4.question**: Como funciona o fluxo de trabalho de um vídeo UGC?
+- **siteCopy.schema.faq.4.answer**: O processo ocorre em 3 etapas principais: Briefing (alinhamento dos objetivos e público), Roteiro (criação e validação dos ganchos e gatilhos mentais) e Entrega (gravação, edição profissional vertical 9:16 e envio pronto para anúncio).
+- **siteCopy.schema.faq.5.question**: Como contratar ou solicitar orçamento para a Kelly Morais?
+- **siteCopy.schema.faq.5.answer**: Você pode entrar em contato direto pelo WhatsApp (+55 11 95636-7834), pelo e-mail marketing.kellymorais@gmail.com ou preenchendo o formulário de briefing rápido no site.
+- **siteCopy.schema.breadcrumb.1**: Início
+- **siteCopy.schema.breadcrumb.2**: Portfólio UGC
+- **siteCopy.schema.breadcrumb.3**: Serviços
+- **siteCopy.schema.breadcrumb.4**: Contato & Briefing
+- **siteCopy.schema.video.name**: Kelly Morais \| UGC Creator para Marcas e E-commerce
+- **siteCopy.schema.video.description**: Vídeos autênticos com estética nativa de redes sociais, ganchos de retenção nos primeiros 3 segundos e roteiro voltado à conversão em campanhas pagas.
+<!-- KM_CMS_COPY_END -->

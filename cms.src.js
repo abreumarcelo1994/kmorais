@@ -148,8 +148,119 @@ function deepMerge(target, source) {
   return output;
 }
 
+function applySiteCopy(copy, targetDocument = typeof document !== 'undefined' ? document : null) {
+  if (!copy || typeof copy !== 'object' || !targetDocument) return false;
+  let changed = false;
+
+  targetDocument.querySelectorAll('[data-cms-copy]').forEach((element) => {
+    const key = element.dataset.cmsCopy;
+    if (!key || !Object.prototype.hasOwnProperty.call(copy, key)) return;
+
+    const value = String(copy[key] ?? '');
+    const attribute = element.dataset.cmsCopyAttribute;
+    if (attribute) {
+      if (element.getAttribute(attribute) !== value) {
+        element.setAttribute(attribute, value);
+        changed = true;
+      }
+    } else {
+      const safeHtml = sanitizeHtml(value);
+      if (element.innerHTML !== safeHtml) {
+        element.innerHTML = safeHtml;
+        changed = true;
+      }
+    }
+  });
+
+  const schemaScript = targetDocument.querySelector('script[type="application/ld+json"]');
+  if (!schemaScript) return changed;
+
+  try {
+    const structuredData = JSON.parse(schemaScript.textContent || '{}');
+    const graph = Array.isArray(structuredData['@graph']) ? structuredData['@graph'] : [];
+    const entity = (type) => graph.find(item => item && item['@type'] === type);
+    const person = entity('Person');
+    const service = entity('ProfessionalService');
+    const website = entity('WebSite');
+    const faq = entity('FAQPage');
+    const breadcrumbs = entity('BreadcrumbList');
+    const video = entity('VideoObject');
+    const assign = (key, target, property) => {
+      if (!target || !Object.prototype.hasOwnProperty.call(copy, key)) return;
+      const value = String(copy[key] ?? '');
+      if (target[property] !== value) {
+        target[property] = value;
+        changed = true;
+      }
+    };
+
+    assign('schema.person.name', person, 'name');
+    assign('schema.person.jobTitle', person, 'jobTitle');
+    assign('schema.person.description', person, 'description');
+    assign('schema.person.city', person?.address, 'addressLocality');
+    assign('schema.person.region', person?.address, 'addressRegion');
+    assign('schema.person.country', person?.address, 'addressCountry');
+    ['alternateName', 'knowsAbout'].forEach((property) => {
+      const values = person?.[property];
+      if (!Array.isArray(values)) return;
+      values.forEach((_, index) => {
+        assign(`schema.person.${property}.${index + 1}`, values, index);
+      });
+    });
+
+    assign('schema.service.name', service, 'name');
+    assign('schema.service.description', service, 'description');
+    assign('schema.service.city', service?.address, 'addressLocality');
+    assign('schema.service.region', service?.address, 'addressRegion');
+    assign('schema.service.country', service?.address, 'addressCountry');
+    assign('schema.service.catalogName', service?.hasOfferCatalog, 'name');
+    if (Array.isArray(service?.areaServed)) {
+      assign('schema.service.areaCountry', service.areaServed[0], 'name');
+      assign('schema.service.areaCity', service.areaServed[1], 'name');
+    }
+    const serviceOffers = service?.hasOfferCatalog?.itemListElement;
+    if (Array.isArray(serviceOffers)) {
+      serviceOffers.forEach((offer, index) => {
+        assign(`schema.service.offer.${index + 1}.name`, offer?.itemOffered, 'name');
+        assign(`schema.service.offer.${index + 1}.description`, offer?.itemOffered, 'description');
+      });
+    }
+
+    assign('schema.website.name', website, 'name');
+    assign('schema.website.description', website, 'description');
+
+    const faqItems = faq?.mainEntity;
+    if (Array.isArray(faqItems)) {
+      faqItems.forEach((item, index) => {
+        assign(`schema.faq.${index + 1}.question`, item, 'name');
+        assign(`schema.faq.${index + 1}.answer`, item?.acceptedAnswer, 'text');
+      });
+    }
+
+    const breadcrumbItems = breadcrumbs?.itemListElement;
+    if (Array.isArray(breadcrumbItems)) {
+      breadcrumbItems.forEach((item, index) => {
+        assign(`schema.breadcrumb.${index + 1}`, item, 'name');
+      });
+    }
+
+    assign('schema.video.name', video, 'name');
+    assign('schema.video.description', video, 'description');
+
+    if (changed) schemaScript.textContent = JSON.stringify(structuredData, null, 2);
+  } catch (error) {
+    console.error('CMS: Não foi possível atualizar o Schema.org JSON-LD.', error);
+  }
+  return changed;
+}
+
+if (typeof window !== 'undefined') {
+  window.kmApplySiteCopyToDocument = applySiteCopy;
+}
+
 // Conteúdo padrão extraído do design original
 const defaultCMSContent = {
+  siteCopy: {},
   hero: {
     eyebrow: "Kelly Morais · creator + marketing",
     title: "Conteúdo que<br><em>parece conversa</em><br>e gera ação.",
@@ -561,6 +672,8 @@ class KMCMS {
     const data = this.data;
     if (!data) return;
 
+    applySiteCopy(data.siteCopy);
+
     if (Array.isArray(data.categories)) {
       data.categories.forEach((category) => {
         if (!category?.id) return;
@@ -582,6 +695,12 @@ class KMCMS {
         }
       });
     }
+
+    document.querySelectorAll('[data-category]').forEach((categoryBlock) => {
+      const count = categoryBlock.querySelectorAll('.video-card').length;
+      const countElement = categoryBlock.querySelector('[data-carousel-count]');
+      if (countElement) countElement.textContent = String(count).padStart(2, '0');
+    });
 
     // =========================================================================
     // FASE 1: APLICAÇÃO SÍNCRONA IMEDIATA (TEXTOS E MÍDIAS DIRETAS SEM AWAIT)
@@ -1058,7 +1177,7 @@ if (typeof document !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { KMCMS, KMMediaStore, normalizeVideoUrl, normalizeLinkUrl, preserveWhatsAppMessage, deepMerge, defaultCMSContent };
+  module.exports = { KMCMS, KMMediaStore, normalizeVideoUrl, normalizeLinkUrl, preserveWhatsAppMessage, deepMerge, applySiteCopy, defaultCMSContent };
 }
 
 // Sincronização em tempo real entre abas:
