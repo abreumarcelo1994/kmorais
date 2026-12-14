@@ -6,7 +6,7 @@
 - [Página Inicial](https://kellymorais.com.br/): Apresentação institucional de Kelly Morais, proposta de valor e cases de sucesso.
 - [Vitrine de Vídeos por Nicho](https://kellymorais.com.br/#trabalhos): Vitrine interativa com vídeos organizados nas categorias abaixo.
 <!-- KM_CMS_CATEGORIES_START -->
-Automotivo, Tech, Casa & Decor, Maternidade, Saúde & Autocuidado, Marketplace & Ads.
+Beleza, Saúde & Autocuidado, Casa, Comida & Lifestyle, Tech, Apps & Ofertas.
 <!-- KM_CMS_CATEGORIES_END -->
 - [Cases Reais Publicados](https://kellymorais.com.br/#cases-reais): Seleção de conteúdos reais veiculados com métricas no Instagram Reels e TikTok.
 - [Sobre a Criadora](https://kellymorais.com.br/#sobre): Biografia profissional, trajetória acadêmica em Marketing e vivência no marketing de e-commerce.
@@ -73,18 +73,14 @@ Este bloco reúne os textos públicos atuais, metadados e respostas estruturadas
 - **brandsList.14.name**: Upseller ERP
 - **portfolioTitle**: Cases que<br><em>fazem vender.</em>
 - **portfolioIntro**: Do roteiro ao video final, cada entrega nasce alinhada ao objetivo da marca: conectar, explicar ou converter.
-- **categories.1.name**: Automotivo
-- **categories.1.description**: produto em uso, sem enrolacao
-- **categories.2.name**: Tech
-- **categories.2.description**: explicacao simples, desejo imediato
-- **categories.3.name**: Casa & Decor
-- **categories.3.description**: detalhes que fazem sentir
-- **categories.4.name**: Maternidade
-- **categories.4.description**: vida real que gera confianca
-- **categories.5.name**: Saúde & Autocuidado
-- **categories.5.description**: textura, rotina e resultado
-- **categories.6.name**: Marketplace & Ads
-- **categories.6.description**: video curto com foco no produto
+- **categories.1.name**: Beleza
+- **categories.1.description**: rotina, textura e resultado real
+- **categories.2.name**: Saúde & Autocuidado
+- **categories.2.description**: bem-estar, cuidado e confiança
+- **categories.3.name**: Casa, Comida & Lifestyle
+- **categories.3.description**: rotina real, casa e experiência
+- **categories.4.name**: Tech, Apps & Ofertas
+- **categories.4.description**: explicação simples e desejo imediato
 - **portfolioVideos.1.label**: get ready with me
 - **portfolioVideos.2.label**: unboxing & teste
 - **portfolioVideos.3.label**: rotina de cuidados

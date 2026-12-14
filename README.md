@@ -163,18 +163,14 @@ Este bloco é atualizado pelo CMS junto com o conteúdo publicado.
 - **brandsList.14.name**: Upseller ERP
 - **portfolioTitle**: Cases que<br><em>fazem vender.</em>
 - **portfolioIntro**: Do roteiro ao video final, cada entrega nasce alinhada ao objetivo da marca: conectar, explicar ou converter.
-- **categories.1.name**: Automotivo
-- **categories.1.description**: produto em uso, sem enrolacao
-- **categories.2.name**: Tech
-- **categories.2.description**: explicacao simples, desejo imediato
-- **categories.3.name**: Casa & Decor
-- **categories.3.description**: detalhes que fazem sentir
-- **categories.4.name**: Maternidade
-- **categories.4.description**: vida real que gera confianca
-- **categories.5.name**: Saúde & Autocuidado
-- **categories.5.description**: textura, rotina e resultado
-- **categories.6.name**: Marketplace & Ads
-- **categories.6.description**: video curto com foco no produto
+- **categories.1.name**: Beleza
+- **categories.1.description**: rotina, textura e resultado real
+- **categories.2.name**: Saúde & Autocuidado
+- **categories.2.description**: bem-estar, cuidado e confiança
+- **categories.3.name**: Casa, Comida & Lifestyle
+- **categories.3.description**: rotina real, casa e experiência
+- **categories.4.name**: Tech, Apps & Ofertas
+- **categories.4.description**: explicação simples e desejo imediato
 - **portfolioVideos.1.label**: get ready with me
 - **portfolioVideos.2.label**: unboxing & teste
 - **portfolioVideos.3.label**: rotina de cuidados
