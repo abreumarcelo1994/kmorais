@@ -143,7 +143,7 @@ git push origin main
 Este bloco é atualizado pelo CMS junto com o conteúdo publicado.
 <!-- KM_CMS_COPY_START -->
 - **hero.eyebrow**: KELLY MORAIS · CREATOR + MARKETING
-- **hero.title**: Vìdeos que<br><em>parece conversa</em><br>e gera ação.
+- **hero.title**: Vídeos que<br><em>parece conversa</em><br>e gera ação.
 - **hero.text**: UGC com a autenticidade de uma mãe real, a visão de quem fez marketing de e-commerce e o roteiro que uma campanha precisa para performar.
 - **hero.sticker**: a vibe que<br><strong>para o scroll</strong>
 - **brandsTitle**: Grandes marcas <em>confiam.</em>
