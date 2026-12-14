@@ -14,9 +14,9 @@
 })();
 
 // Hash SHA-256 com salt da senha de acesso — impossibilita busca reversa via rainbow tables.
-const ADMIN_PASSWORD_HASH = '8243a0708a330f94d01a004351968dfb8a8254ff11aa2abfb32faff04864a92a';
+const ADMIN_PASSWORD_HASH = 'c4cbcbc74b9decc914c76728357c0b61bb4727a85ecc0b78486a60250c4e8c93';
 const ADMIN_SALT = ':km_salt_v2_9f8b2c';
-const AUTH_SESSION_KEY = 'km_admin_authenticated';
+const AUTH_SESSION_KEY = 'km_admin_authenticated_v2';
 const KM_GH_CONFIG_KEY = 'km_github_sync_config_v1';
 const KM_LOGIN_ATTEMPTS_KEY = 'km_admin_login_attempts';
 const KM_LOGIN_LOCKOUT_KEY = 'km_admin_login_lockout';
