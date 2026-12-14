@@ -6,7 +6,7 @@
 - [Página Inicial](https://kellymorais.com.br/): Apresentação institucional de Kelly Morais, proposta de valor e cases de sucesso.
 - [Vitrine de Vídeos por Nicho](https://kellymorais.com.br/#trabalhos): Vitrine interativa com vídeos organizados nas categorias abaixo.
 <!-- KM_CMS_CATEGORIES_START -->
-Automotivo, Tech, Casa & Decor, Maternidade, Beleza & Autocuidado, Marketplace & Ads.
+Automotivo, Tech, Casa & Decor, Maternidade, Saúde & Autocuidado, Marketplace & Ads.
 <!-- KM_CMS_CATEGORIES_END -->
 - [Cases Reais Publicados](https://kellymorais.com.br/#cases-reais): Seleção de conteúdos reais veiculados com métricas no Instagram Reels e TikTok.
 - [Sobre a Criadora](https://kellymorais.com.br/#sobre): Biografia profissional, trajetória acadêmica em Marketing e vivência no marketing de e-commerce.
@@ -81,7 +81,7 @@ Este bloco reúne os textos públicos atuais, metadados e respostas estruturadas
 - **categories.3.description**: detalhes que fazem sentir
 - **categories.4.name**: Maternidade
 - **categories.4.description**: vida real que gera confianca
-- **categories.5.name**: Beleza & Autocuidado
+- **categories.5.name**: Saúde & Autocuidado
 - **categories.5.description**: textura, rotina e resultado
 - **categories.6.name**: Marketplace & Ads
 - **categories.6.description**: video curto com foco no produto

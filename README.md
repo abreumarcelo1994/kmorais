@@ -171,7 +171,7 @@ Este bloco é atualizado pelo CMS junto com o conteúdo publicado.
 - **categories.3.description**: detalhes que fazem sentir
 - **categories.4.name**: Maternidade
 - **categories.4.description**: vida real que gera confianca
-- **categories.5.name**: Beleza & Autocuidado
+- **categories.5.name**: Saúde & Autocuidado
 - **categories.5.description**: textura, rotina e resultado
 - **categories.6.name**: Marketplace & Ads
 - **categories.6.description**: video curto com foco no produto
