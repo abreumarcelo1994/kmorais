@@ -453,13 +453,28 @@ if (socialCarousel) {
   };
   socialCarousel.replaceChildren(...postsToRender.map(createSocialCard));
   const photoShell = socialCarousel.closest('.photo-carousel-shell');
+  const socialPrevious = photoShell.querySelector('.prev');
+  const socialNext = photoShell.querySelector('.next');
   const socialProgress = photoShell?.nextElementSibling?.querySelector('.progress-track i');
   let socialMaxScroll = 0;
   let socialStep = 400;
 
+  const updateSocialControls = () => {
+    const canScroll = socialMaxScroll > 2;
+    if (socialPrevious) {
+      socialPrevious.hidden = !canScroll;
+      socialPrevious.disabled = !canScroll || socialCarousel.scrollLeft <= 2;
+    }
+    if (socialNext) {
+      socialNext.hidden = !canScroll;
+      socialNext.disabled = !canScroll || socialCarousel.scrollLeft >= socialMaxScroll - 2;
+    }
+  };
+
   const updateSocialDimensions = () => {
     socialMaxScroll = Math.max(0, socialCarousel.scrollWidth - socialCarousel.clientWidth);
     socialStep = Math.min(socialCarousel.clientWidth * 0.8, 500);
+    updateSocialControls();
   };
   updateSocialDimensions();
 
@@ -470,11 +485,12 @@ if (socialCarousel) {
   }
   window.addEventListener('load', updateSocialDimensions, { once: true });
 
-  photoShell.querySelector('.prev')?.addEventListener('click', () => socialCarousel.scrollBy({ left: -socialStep, behavior: 'smooth' }));
-  photoShell.querySelector('.next')?.addEventListener('click', () => socialCarousel.scrollBy({ left: socialStep, behavior: 'smooth' }));
+  socialPrevious?.addEventListener('click', () => socialCarousel.scrollBy({ left: -socialStep, behavior: 'smooth' }));
+  socialNext?.addEventListener('click', () => socialCarousel.scrollBy({ left: socialStep, behavior: 'smooth' }));
 
   let socialScrollTicking = false;
   socialCarousel.addEventListener('scroll', () => {
+    updateSocialControls();
     if (!socialScrollTicking) {
       requestAnimationFrame(() => {
         if (socialProgress) {
@@ -499,9 +515,18 @@ carousels.forEach((carousel) => {
   let maxScroll = 0;
   let carouselStep = 400;
 
+  const updateCarouselControls = () => {
+    const canScroll = maxScroll > 2;
+    previous.hidden = !canScroll;
+    next.hidden = !canScroll;
+    previous.disabled = !canScroll || carousel.scrollLeft <= 2;
+    next.disabled = !canScroll || carousel.scrollLeft >= maxScroll - 2;
+  };
+
   const updateCarouselDimensions = () => {
     maxScroll = Math.max(0, carousel.scrollWidth - carousel.clientWidth);
     carouselStep = Math.min(carousel.clientWidth * 0.8, 500);
+    updateCarouselControls();
   };
   updateCarouselDimensions();
 
@@ -514,6 +539,7 @@ carousels.forEach((carousel) => {
 
   previous.addEventListener('click', () => carousel.scrollBy({ left: -carouselStep, behavior: 'smooth' }));
   next.addEventListener('click', () => carousel.scrollBy({ left: carouselStep, behavior: 'smooth' }));
+  carousel.addEventListener('scroll', updateCarouselControls, { passive: true });
 
   let carouselScrollTicking = false;
   carousel.addEventListener('scroll', () => {

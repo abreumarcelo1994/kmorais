@@ -7,7 +7,7 @@ Disallow: /admin.html
 Disallow: /admin.js
 Disallow: /admin.css
 
-# Motores de Busca Tradicionais (Google, Bing, Yahoo, DuckDuckGo, Baidu, Yandex)
+# Motores de Busca Tradicionais
 User-agent: Googlebot
 Allow: /
 Disallow: /admin.html
@@ -15,60 +15,33 @@ Disallow: /admin.js
 Disallow: /admin.css
 
 User-agent: Googlebot-Image
-Allow: /
-
 User-agent: Googlebot-Video
-Allow: /
-
 User-agent: Bingbot
-Allow: /
-Disallow: /admin.html
-
 User-agent: DuckDuckBot
-Allow: /
-
 User-agent: Baiduspider
-Allow: /
-
 User-agent: Yandex
 Allow: /
+Disallow: /admin.html
+Disallow: /admin.js
+Disallow: /admin.css
 
 # Motores e Agentes de IA / Busca Generativa (GEO - Generative Engine Optimization)
 User-agent: Google-Extended
-Allow: /
-
 User-agent: GPTBot
-Allow: /
-
 User-agent: ChatGPT-User
-Allow: /
-
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: ClaudeBot
-Allow: /
-
 User-agent: anthropic-ai
-Allow: /
-
 User-agent: PerplexityBot
-Allow: /
-
 User-agent: Applebot
-Allow: /
-
 User-agent: Applebot-Extended
-Allow: /
-
 User-agent: Meta-ExternalAgent
-Allow: /
-
 User-agent: cohere-ai
-Allow: /
-
 User-agent: Bytespider
 Allow: /
+Disallow: /admin.html
+Disallow: /admin.js
+Disallow: /admin.css
 
 # Sitemap Canônico & Metadados Estruturados para IAs
 Sitemap: https://kellymorais.com.br/sitemap.xml

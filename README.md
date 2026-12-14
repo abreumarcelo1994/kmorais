@@ -15,7 +15,7 @@ O projeto usa uma arquitetura estática moderna (Jamstack), sem backend de hospe
 
 ### Stack Tecnológica
 - **Frontend Core**: HTML5 Semântico, CSS3 Moderno (Custom Properties, Grid, Flexbox, `content-visibility: auto`), JavaScript Puro (ES6+ modular).
-- **Player de Vídeo Customizado**: Player proprietário minimalista com ativação em qualquer canto, controle de volume retrátil horizontal, início mudo nativo e `preload="none"` em vitrines para zerar o consumo inicial de banda.
+- **Player de Vídeo Customizado**: Player proprietário minimalista com ativação em qualquer canto, controle de volume retrátil horizontal, início mudo nativo e `preload="none"` em vitrines para zerar o consumo inicial de banda. As setas dos carrosséis aparecem somente quando há conteúdo rolável e ficam desativadas nos limites; telas touch mantêm a navegação por gesto.
 - **Painel Administrativo (CMS)**: Sistema de edição visual in-browser (`admin.html`) protegido por senha, com publicação online antes do cache local. Categorias usam IDs estáveis em `content.json`; filtros, títulos, `index.html`, `admin.html`, `llms.txt` e `sitemap.xml` são sincronizados no mesmo commit. Imagens usam URLs imutáveis do GitHub Raw e só são aplicadas após validação; vídeos de até 32 MiB usam Git Data API e continuam no GitHub Pages.
 - **Servidor de Desenvolvimento Local**: Node.js com suporte completo a **HTTP 206 Range Requests** em `server.js` para streaming contínuo de vídeos MP4.
 

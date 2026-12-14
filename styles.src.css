@@ -804,6 +804,8 @@ video::-webkit-media-controls-panel {
 .video-meta { position: absolute; bottom: 15px; left: 15px; right: 15px; z-index: 1; display: flex; justify-content: space-between; color: #fff; text-transform: uppercase; letter-spacing: .1em; font: 9px var(--mono); pointer-events: none; }
 .carousel-button { position: absolute; z-index: 2; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border: 0; background: var(--lime); color: var(--ink); font-size: 20px; cursor: pointer; transition: background .2s, transform .2s; }
 .carousel-button:hover { background: var(--coral); }
+.carousel-button:disabled,
+.photo-carousel-button:disabled { opacity: .4; cursor: not-allowed; }
 .carousel-button.prev { left: -22px; }
 .carousel-button.next { right: -22px; }
 .carousel-footer { display: flex; align-items: center; gap: 18px; margin-top: 10px; color: var(--muted); font: 9px var(--mono); text-transform: uppercase; letter-spacing: .1em; }
