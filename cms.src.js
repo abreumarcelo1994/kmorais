@@ -36,6 +36,13 @@ function normalizeLinkUrl(url) {
   }
 }
 
+function preserveWhatsAppMessage(contactLink, currentLink) {
+  const updatedUrl = new URL(contactLink);
+  const message = new URL(currentLink, updatedUrl).searchParams.get('text');
+  if (message) updatedUrl.searchParams.set('text', message);
+  return updatedUrl.href;
+}
+
 /**
  * Normaliza e otimiza automaticamente URLs de imagens (Unsplash, Cloudinary, etc.)
  * para garantir sempre entrega em WebP e parâmetros de alta performance.
@@ -862,7 +869,7 @@ class KMCMS {
         document.querySelectorAll('a[href*="wa.me"]').forEach((a) => {
           if (data.contact?.whatsappLink) {
             const safeLink = normalizeLinkUrl(data.contact.whatsappLink);
-            if (safeLink) a.href = safeLink;
+            if (safeLink) a.href = preserveWhatsAppMessage(safeLink, a.href);
           }
           if (a.textContent.includes('+55')) a.textContent = data.contact.whatsapp;
         });
@@ -1051,7 +1058,7 @@ if (typeof document !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { KMCMS, KMMediaStore, normalizeVideoUrl, normalizeLinkUrl, deepMerge, defaultCMSContent };
+  module.exports = { KMCMS, KMMediaStore, normalizeVideoUrl, normalizeLinkUrl, preserveWhatsAppMessage, deepMerge, defaultCMSContent };
 }
 
 // Sincronização em tempo real entre abas:

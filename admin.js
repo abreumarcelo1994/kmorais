@@ -2014,7 +2014,13 @@ class KMAdminPanel {
     const contactTitle = document.querySelector('#contact-title')?.innerHTML.trim();
     const contactEmail = document.querySelector('a[href^="mailto:"]')?.textContent.trim();
     const contactWa = document.querySelector('a[href*="wa.me"]')?.textContent.trim();
-    const contactWaLink = document.querySelector('a[href*="wa.me"]')?.getAttribute('href');
+    const contactWaAnchor = document.querySelector('a[href*="wa.me"]');
+    const contactWaUrl = contactWaAnchor ? new URL(contactWaAnchor.href) : null;
+    if (contactWaUrl) {
+      contactWaUrl.search = '';
+      contactWaUrl.hash = '';
+    }
+    const contactWaLink = contactWaUrl?.href;
 
     return {
       updatedAt: new Date().toISOString(),
