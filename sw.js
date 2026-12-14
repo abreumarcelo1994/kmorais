@@ -3,7 +3,7 @@
  * Cache de ciclo de vida longo, suporte PWA e carregamento instantâneo em visitas repetidas.
  */
 
-const CACHE_NAME = 'kmorais-cache-v2';
+const CACHE_NAME = 'kmorais-cache-v3';
 
 // Recursos críticos para pré-cache na instalação
 const PRECACHE_ASSETS = [

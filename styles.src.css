@@ -1955,6 +1955,10 @@ body::before {
   visibility: visible;
   pointer-events: all;
 }
+#modal-linktree.is-active,
+#modal-email-form.is-active {
+  display: grid !important;
+}
 .contact-modal-backdrop {
   position: absolute;
   inset: 0;
