@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://kellymorais.com.br/</loc>
-    <lastmod>2026-12-13T20:56:47-03:00</lastmod>
+    <lastmod>2026-12-13T22:48:42-03:00</lastmod>
 
     <!-- ============================================================== -->
     <!-- 1. IMAGENS OFICIAIS (GOOGLE IMAGENS / GOOGLE LENS)            -->
@@ -51,12 +51,12 @@
       <video:tag>TikTok Ads</video:tag>
       <video:tag>Reels</video:tag>
       <!-- KM_CMS_CATEGORIES_START -->
-      <video:tag>Beleza</video:tag>
-      <video:tag>Saúde e Autocuidado</video:tag>
-      <video:tag>Tech &amp; Apps</video:tag>
-      <video:tag>Casa e Lifestyle</video:tag>
-      <video:tag>Experiência</video:tag>
+      <video:tag>Automotivo</video:tag>
+      <video:tag>Tech</video:tag>
+      <video:tag>Casa &amp; Decor</video:tag>
       <video:tag>Maternidade</video:tag>
+      <video:tag>Beleza &amp; Autocuidado</video:tag>
+      <video:tag>Marketplace &amp; Ads</video:tag>
       <!-- KM_CMS_CATEGORIES_END -->
     </video:video>
 

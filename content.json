@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-11-09T01:36:00.000Z",
+  "updatedAt": "2026-12-14T01:48:41.750Z",
   "hero": {
     "eyebrow": "KELLY MORAIS · CREATOR + MARKETING",
     "title": "Vìdeos que<br><em>parece conversa</em><br>e gera ação.",
-    "text": "UGC com a autenticidade de uma mãe real, a visão de quem fez marketing de e-commerce e o roteiro que uma campanha precisa para performar.",
+    "text": "UGC com a autenticidade de uma mãe real, a visão de quem fez marketing de e-commerce e o roteiro que uma campanha precisa para performar. TESTE TESTE TESTE",
     "sticker": "a vibe que<br><strong>para o scroll</strong>",
     "video": "https://abreumarcelo1994.github.io/kmorais/media/1791081854407_img_3604.mov",
     "poster": "https://raw.githubusercontent.com/abreumarcelo1994/kmorais/main/media/1791081974768_img_3640.jpg"
@@ -72,33 +72,33 @@
   "categories": [
     {
       "id": "automotivo",
-      "name": "Beleza",
-      "description": "cabelo, make e resultado de verdade"
+      "name": "Automotivo",
+      "description": "produto em uso, sem enrolacao"
     },
     {
       "id": "tech",
-      "name": "Saúde e Autocuidado",
-      "description": "cuidado no dia a dia, sem complicar"
+      "name": "Tech",
+      "description": "explicacao simples, desejo imediato"
     },
     {
       "id": "casa",
-      "name": "Tech & Apps",
-      "description": "explicação simples, desejo imediato"
+      "name": "Casa & Decor",
+      "description": "detalhes que fazem sentir"
     },
     {
       "id": "maternidade",
-      "name": "Casa e Lifestyle",
-      "description": "rotina de casa, do jeito que é"
+      "name": "Maternidade",
+      "description": "vida real que gera confianca"
     },
     {
       "id": "beleza",
-      "name": "Experiência",
-      "description": "a marca vivida na prática"
+      "name": "Beleza & Autocuidado",
+      "description": "textura, rotina e resultado"
     },
     {
       "id": "marketplace",
-      "name": "Maternidade",
-      "description": "vida real que gera confiança"
+      "name": "Marketplace & Ads",
+      "description": "video curto com foco no produto"
     }
   ],
   "portfolioVideos": [
