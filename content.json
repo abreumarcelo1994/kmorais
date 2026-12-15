@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T00:04:13.971Z",
+  "updatedAt": "2026-12-15T00:08:20.485Z",
   "hero": {
     "eyebrow": "KELLY MORAIS · CREATOR + MARKETING",
     "title": "Vídeos que<br><em>parece conversa</em><br>e gera ação.",
@@ -89,16 +89,16 @@
       "capacity": 4
     },
     {
-      "id": "casa",
-      "name": "Casa & Limpeza",
-      "description": "produto em uso e rotina doméstica",
-      "capacity": 2
-    },
-    {
       "id": "tech",
       "name": "Tech, Apps & Ofertas",
       "description": "explicação simples e desejo imediato",
       "capacity": 3
+    },
+    {
+      "id": "casa",
+      "name": "Casa & Limpeza",
+      "description": "produto em uso e rotina doméstica",
+      "capacity": 2
     }
   ],
   "portfolioVideos": [

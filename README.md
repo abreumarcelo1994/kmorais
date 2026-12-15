@@ -172,12 +172,12 @@ Este bloco é atualizado pelo CMS junto com o conteúdo publicado.
 - **categories.3.name**: Comidas & Snacks
 - **categories.3.description**: Ruffles, pães Assaí e experiências gastronômicas
 - **categories.3.capacity**: 4
-- **categories.4.name**: Casa & Limpeza
-- **categories.4.description**: produto em uso e rotina doméstica
-- **categories.4.capacity**: 2
-- **categories.5.name**: Tech, Apps & Ofertas
-- **categories.5.description**: explicação simples e desejo imediato
-- **categories.5.capacity**: 3
+- **categories.4.name**: Tech, Apps & Ofertas
+- **categories.4.description**: explicação simples e desejo imediato
+- **categories.4.capacity**: 3
+- **categories.5.name**: Casa & Limpeza
+- **categories.5.description**: produto em uso e rotina doméstica
+- **categories.5.capacity**: 2
 - **portfolioVideos.1.label**: get ready with me
 - **portfolioVideos.2.label**: unboxing & teste
 - **portfolioVideos.3.label**: rotina de cuidados

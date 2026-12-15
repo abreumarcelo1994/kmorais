@@ -6,7 +6,7 @@
 - [Página Inicial](https://kellymorais.com.br/): Apresentação institucional de Kelly Morais, proposta de valor e cases de sucesso.
 - [Vitrine de Vídeos por Nicho](https://kellymorais.com.br/#trabalhos): Vitrine interativa com vídeos organizados nas categorias abaixo.
 <!-- KM_CMS_CATEGORIES_START -->
-Beleza (8 vídeos), Saúde & Autocuidado (6 vídeos), Comidas & Snacks (4 vídeos), Casa & Limpeza (2 vídeos), Tech, Apps & Ofertas (3 vídeos).
+Beleza (8 vídeos), Saúde & Autocuidado (6 vídeos), Comidas & Snacks (4 vídeos), Tech, Apps & Ofertas (3 vídeos), Casa & Limpeza (2 vídeos).
 <!-- KM_CMS_CATEGORIES_END -->
 - [Cases Reais Publicados](https://kellymorais.com.br/#cases-reais): Seleção de conteúdos reais veiculados com métricas no Instagram Reels e TikTok.
 - [Sobre a Criadora](https://kellymorais.com.br/#sobre): Biografia profissional, trajetória acadêmica em Marketing e vivência no marketing de e-commerce.
@@ -82,12 +82,12 @@ Este bloco reúne os textos públicos atuais, metadados e respostas estruturadas
 - **categories.3.name**: Comidas & Snacks
 - **categories.3.description**: Ruffles, pães Assaí e experiências gastronômicas
 - **categories.3.capacity**: 4
-- **categories.4.name**: Casa & Limpeza
-- **categories.4.description**: produto em uso e rotina doméstica
-- **categories.4.capacity**: 2
-- **categories.5.name**: Tech, Apps & Ofertas
-- **categories.5.description**: explicação simples e desejo imediato
-- **categories.5.capacity**: 3
+- **categories.4.name**: Tech, Apps & Ofertas
+- **categories.4.description**: explicação simples e desejo imediato
+- **categories.4.capacity**: 3
+- **categories.5.name**: Casa & Limpeza
+- **categories.5.description**: produto em uso e rotina doméstica
+- **categories.5.capacity**: 2
 - **portfolioVideos.1.label**: get ready with me
 - **portfolioVideos.2.label**: unboxing & teste
 - **portfolioVideos.3.label**: rotina de cuidados

@@ -52,8 +52,8 @@ test('portfolio has the five configured niches and exact video capacities', () =
     ['beleza', 8],
     ['saude', 6],
     ['comidas', 4],
-    ['casa', 2],
-    ['tech', 3]
+    ['tech', 3],
+    ['casa', 2]
   ]);
   assert.equal(content.portfolioVideos.length, 23);
 
