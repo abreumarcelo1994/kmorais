@@ -25,6 +25,7 @@ O projeto usa uma arquitetura estática moderna (Jamstack), sem backend de hospe
 ## 2. Performance & Core Web Vitals (Padrão 99+ PageSpeed)
 
 - **LCP (Largest Contentful Paint < 1.2s)**: Preload de alta prioridade (`fetchpriority="high"`) na imagem principal do Hero.
+- **Capa principal responsiva**: A primeira seção usa `capa.js`; a foto opcional deve ser salva como `capa.jpg` na raiz do site.
 - **CLS (Cumulative Layout Shift = 0.000)**: Reserva física estrita no DOM com `aspect-ratio` fixo em todos os 24 cards de vídeo (`9/16`), no hero frame (`4/5`) e imagens institucionais.
 - **INP & TBT (Total Blocking Time < 50ms)**: Carregamento assíncrono de fontes (`media="print" onload="this.media='all'"`) com fallbacks nativos do sistema operacional (`-apple-system, BlinkMacSystemFont, Segoe UI, Roboto`).
 - **Renderização Sob Demanda**: Seções fora do campo de visão utilizam `content-visibility: auto` com `contain-intrinsic-size` para não bloquear a thread principal de renderização.
@@ -142,9 +143,9 @@ git push origin main
 ## Conteúdo editorial sincronizado
 Este bloco é atualizado pelo CMS junto com o conteúdo publicado.
 <!-- KM_CMS_COPY_START -->
-- **hero.eyebrow**: KELLY MORAIS · CREATOR + MARKETING
-- **hero.title**: Vídeos que<br><em>parece conversa</em><br>e gera ação.
-- **hero.text**: UGC com a autenticidade de uma mãe real, a visão de quem fez marketing de e-commerce e o roteiro que uma campanha precisa para performar.
+- **hero.eyebrow**: Creator UGC · São Paulo
+- **hero.title**: Conteúdo leve,<br><span>que conecta e vende.</span>
+- **hero.text**: UGC com a visão de quem vive o marketing de e-commerce e um roteiro pensado para a sua campanha performar.
 - **hero.sticker**: a vibe que<br><strong>para o scroll</strong>
 - **brandsTitle**: Grandes marcas <em>confiam.</em>
 - **brandsList.1.name**: Dove
@@ -251,8 +252,14 @@ Este bloco é atualizado pelo CMS junto com o conteúdo publicado.
 - **siteCopy.nav.mobileAria**: Navegação mobile
 - **siteCopy.nav.closeMenu**: Fechar menu
 - **siteCopy.nav.mobileCta**: Vamos criar juntas
-- **siteCopy.hero.workCta**: Ver meu trabalho
-- **siteCopy.hero.contactCta**: Falar sobre um projeto
+- **siteCopy.hero.eyebrow**: Creator UGC · São Paulo
+- **siteCopy.hero.title**: Conteúdo leve,<br><span>que conecta e vende.</span>
+- **siteCopy.hero.text**: UGC com a visão de quem vive o marketing de e-commerce e um roteiro pensado para a sua campanha performar.
+- **siteCopy.hero.tag.brands**: +30 marcas
+- **siteCopy.hero.tag.tiktok**: 31k no TikTok
+- **siteCopy.hero.tag.strategy**: Visão de e-commerce
+- **siteCopy.hero.workCta**: Ver trabalhos
+- **siteCopy.hero.contactCta**: Falar comigo
 - **siteCopy.hero.frameLabel**: gravando ideias
 - **siteCopy.hero.caption**: conteudo que<br>tem presenca
 - **siteCopy.hero.spec.city**: São Paulo

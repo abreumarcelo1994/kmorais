@@ -260,11 +260,20 @@ if (typeof window !== 'undefined') {
 
 // Conteúdo padrão extraído do design original
 const defaultCMSContent = {
-  siteCopy: {},
+  siteCopy: {
+    'hero.eyebrow': 'Creator UGC · São Paulo',
+    'hero.title': 'Conteúdo leve,<br><span>que conecta e vende.</span>',
+    'hero.text': 'UGC com a visão de quem vive o marketing de e-commerce e um roteiro pensado para a sua campanha performar.',
+    'hero.tag.brands': '+30 marcas',
+    'hero.tag.tiktok': '31k no TikTok',
+    'hero.tag.strategy': 'Visão de e-commerce',
+    'hero.workCta': 'Ver trabalhos',
+    'hero.contactCta': 'Falar comigo'
+  },
   hero: {
-    eyebrow: "Kelly Morais · creator + marketing",
-    title: "Conteúdo que<br><em>parece conversa</em><br>e gera ação.",
-    text: "UGC com a autenticidade de uma mãe real, a visão de quem fez marketing de e-commerce e o roteiro que uma campanha precisa para performar.",
+    eyebrow: "Creator UGC · São Paulo",
+    title: "Conteúdo leve,<br><span>que conecta e vende.</span>",
+    text: "UGC com a visão de quem vive o marketing de e-commerce e um roteiro pensado para a sua campanha performar.",
     sticker: "a vibe que<br><strong>para o scroll</strong>",
     video: "",
     poster: "https://kellymorais.com.br/media/hero_poster.webp"

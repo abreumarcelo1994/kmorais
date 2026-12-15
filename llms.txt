@@ -52,9 +52,9 @@ Dove, Fox Cycles, Seda, Kibon, Omo, Avon, Kopenhagen, Cif, Pantene, Eudora, Merc
 ## Conteúdo editorial sincronizado
 Este bloco reúne os textos públicos atuais, metadados e respostas estruturadas mantidos pelo CMS.
 <!-- KM_CMS_COPY_START -->
-- **hero.eyebrow**: KELLY MORAIS · CREATOR + MARKETING
-- **hero.title**: Vídeos que<br><em>parece conversa</em><br>e gera ação.
-- **hero.text**: UGC com a autenticidade de uma mãe real, a visão de quem fez marketing de e-commerce e o roteiro que uma campanha precisa para performar.
+- **hero.eyebrow**: Creator UGC · São Paulo
+- **hero.title**: Conteúdo leve,<br><span>que conecta e vende.</span>
+- **hero.text**: UGC com a visão de quem vive o marketing de e-commerce e um roteiro pensado para a sua campanha performar.
 - **hero.sticker**: a vibe que<br><strong>para o scroll</strong>
 - **brandsTitle**: Grandes marcas <em>confiam.</em>
 - **brandsList.1.name**: Dove
@@ -161,8 +161,14 @@ Este bloco reúne os textos públicos atuais, metadados e respostas estruturadas
 - **siteCopy.nav.mobileAria**: Navegação mobile
 - **siteCopy.nav.closeMenu**: Fechar menu
 - **siteCopy.nav.mobileCta**: Vamos criar juntas
-- **siteCopy.hero.workCta**: Ver meu trabalho
-- **siteCopy.hero.contactCta**: Falar sobre um projeto
+- **siteCopy.hero.eyebrow**: Creator UGC · São Paulo
+- **siteCopy.hero.title**: Conteúdo leve,<br><span>que conecta e vende.</span>
+- **siteCopy.hero.text**: UGC com a visão de quem vive o marketing de e-commerce e um roteiro pensado para a sua campanha performar.
+- **siteCopy.hero.tag.brands**: +30 marcas
+- **siteCopy.hero.tag.tiktok**: 31k no TikTok
+- **siteCopy.hero.tag.strategy**: Visão de e-commerce
+- **siteCopy.hero.workCta**: Ver trabalhos
+- **siteCopy.hero.contactCta**: Falar comigo
 - **siteCopy.hero.frameLabel**: gravando ideias
 - **siteCopy.hero.caption**: conteudo que<br>tem presenca
 - **siteCopy.hero.spec.city**: São Paulo

@@ -3,7 +3,7 @@
  * Cache de ciclo de vida longo, suporte PWA e carregamento instantâneo em visitas repetidas.
  */
 
-const CACHE_NAME = 'kmorais-cache-v5';
+const CACHE_NAME = 'kmorais-cache-v6';
 
 // Recursos críticos para pré-cache na instalação
 const PRECACHE_ASSETS = [
@@ -11,6 +11,7 @@ const PRECACHE_ASSETS = [
   './index.html',
   './styles.css',
   './script.js',
+  './capa.js',
   './cms.js',
   './site.webmanifest',
   './media/hero_poster.webp'

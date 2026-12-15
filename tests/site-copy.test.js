@@ -29,11 +29,26 @@ function installTemplateDocument() {
 test('content.json includes a persisted value for every bound public copy key', () => {
   const root = path.join(__dirname, '..');
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const capa = fs.readFileSync(path.join(root, 'capa.js'), 'utf8');
   const content = JSON.parse(fs.readFileSync(path.join(root, 'content.json'), 'utf8'));
-  const keys = new Set([...html.matchAll(/data-cms-copy="([^"]+)"/g)].map(match => match[1]));
+  const keys = new Set([...`${html}\n${capa}`.matchAll(/data-cms-copy="([^"]+)"/g)].map(match => match[1]));
   const missing = [...keys].filter(key => !Object.prototype.hasOwnProperty.call(content.siteCopy, key));
 
   assert.deepEqual(missing, []);
+});
+
+test('capa loads between CMS and interaction scripts so its contact CTA is wired', () => {
+  const root = path.join(__dirname, '..');
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const cmsPosition = html.indexOf('<script src="cms.js"');
+  const capaPosition = html.indexOf('<script src="capa.js"');
+  const interactionsPosition = html.indexOf('<script src="script.js"');
+  const capa = fs.readFileSync(path.join(root, 'capa.js'), 'utf8');
+
+  assert.ok(cmsPosition >= 0 && cmsPosition < capaPosition);
+  assert.ok(capaPosition < interactionsPosition);
+  assert.match(capa, /id="hero-title"/);
+  assert.match(capa, /data-open-contact=""/);
 });
 
 test('portfolio has the five configured niches and exact video capacities', () => {
