@@ -389,6 +389,13 @@ function updateCategoryHtml(html, categories, brands = []) {
       description.textContent = category.description;
       changed = true;
     }
+    if (category.capacity) {
+      const capacity = String(category.capacity);
+      if (categoryBlock.dataset.categoryCapacity !== capacity) {
+        categoryBlock.dataset.categoryCapacity = capacity;
+        changed = true;
+      }
+    }
   });
 
   const brandPills = parsed.querySelectorAll('.brands-grid .brand-pill');
@@ -2285,7 +2292,8 @@ class KMAdminPanel {
     const categories = Array.from(document.querySelectorAll('.category-block')).map((block) => ({
       id: block.dataset.category || '',
       name: block.querySelector('.category-head h3')?.textContent.trim() || '',
-      description: block.querySelector('.category-head p')?.textContent.trim() || ''
+      description: block.querySelector('.category-head p')?.textContent.trim() || '',
+      capacity: Number(block.dataset.categoryCapacity || 0)
     })).filter(category => category.id);
 
     // 30 Vídeos

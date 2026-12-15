@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T23:39:48.193Z",
+  "updatedAt": "2026-12-15T00:04:13.971Z",
   "hero": {
     "eyebrow": "KELLY MORAIS · CREATOR + MARKETING",
     "title": "Vídeos que<br><em>parece conversa</em><br>e gera ação.",
@@ -73,22 +73,32 @@
     {
       "id": "beleza",
       "name": "Beleza",
-      "description": "rotina, textura e resultado real"
+      "description": "rotina, textura e resultado real",
+      "capacity": 8
     },
     {
       "id": "saude",
       "name": "Saúde & Autocuidado",
-      "description": "bem-estar, cuidado e confiança"
+      "description": "bem-estar, cuidado e confiança",
+      "capacity": 6
     },
     {
-      "id": "lifestyle",
-      "name": "Casa, Comida & Lifestyle",
-      "description": "rotina real, casa e experiência"
+      "id": "comidas",
+      "name": "Comidas & Snacks",
+      "description": "Ruffles, pães Assaí e experiências gastronômicas",
+      "capacity": 4
+    },
+    {
+      "id": "casa",
+      "name": "Casa & Limpeza",
+      "description": "produto em uso e rotina doméstica",
+      "capacity": 2
     },
     {
       "id": "tech",
       "name": "Tech, Apps & Ofertas",
-      "description": "explicação simples e desejo imediato"
+      "description": "explicação simples e desejo imediato",
+      "capacity": 3
     }
   ],
   "portfolioVideos": [
@@ -206,41 +216,6 @@
       "video": "https://res.cloudinary.com/demo/video/upload/q_auto,w_400/finish_line.mp4",
       "poster": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=300&q=45&auto=format%2Ccompress&fit=crop&fm=webp",
       "label": "unboxing"
-    },
-    {
-      "video": "https://res.cloudinary.com/demo/video/upload/q_auto,w_400/dog.mp4",
-      "poster": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=300&q=45&auto=format%2Ccompress&fit=crop&fm=webp",
-      "label": "formato sensorial"
-    },
-    {
-      "video": "https://res.cloudinary.com/demo/video/upload/q_auto,w_400/snow_deer.mp4",
-      "poster": "https://images.unsplash.com/photo-1612817288484-6f916006741a?w=300&q=45&auto=format%2Ccompress&fit=crop&fm=webp",
-      "label": "rotina de cuidados"
-    },
-    {
-      "video": "https://res.cloudinary.com/demo/video/upload/q_auto,w_400/elephants.mp4",
-      "poster": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=300&q=45&auto=format%2Ccompress&fit=crop&fm=webp",
-      "label": "foco em conversao"
-    },
-    {
-      "video": "https://res.cloudinary.com/demo/video/upload/q_auto,w_400/finish_line.mp4",
-      "poster": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=300&q=45&auto=format%2Ccompress&fit=crop&fm=webp",
-      "label": "roteiro para ads"
-    },
-    {
-      "video": "https://res.cloudinary.com/demo/video/upload/q_auto,w_400/sea_turtle.mp4",
-      "poster": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=300&q=45&auto=format%2Ccompress&fit=crop&fm=webp",
-      "label": "marketplace trends"
-    },
-    {
-      "video": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-      "poster": "https://images.unsplash.com/photo-1556740749-887f6717d7e4?w=300&q=45&auto=format%2Ccompress&fit=crop&fm=webp",
-      "label": "demonstracao"
-    },
-    {
-      "video": "https://res.cloudinary.com/demo/video/upload/q_auto,w_400/dog.mp4",
-      "poster": "https://images.unsplash.com/photo-1556742111-a301076d9d18?w=300&q=45&auto=format%2Ccompress&fit=crop&fm=webp",
-      "label": "clips para campanha"
     }
   ],
   "realCases": [

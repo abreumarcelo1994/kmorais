@@ -36,6 +36,38 @@ test('content.json includes a persisted value for every bound public copy key', 
   assert.deepEqual(missing, []);
 });
 
+test('portfolio has the five configured niches and exact video capacities', () => {
+  const root = path.join(__dirname, '..');
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const content = JSON.parse(fs.readFileSync(path.join(root, 'content.json'), 'utf8'));
+  const expected = {
+    beleza: 8,
+    saude: 6,
+    comidas: 4,
+    casa: 2,
+    tech: 3
+  };
+
+  assert.deepEqual(content.categories.map(category => [category.id, category.capacity]), [
+    ['beleza', 8],
+    ['saude', 6],
+    ['comidas', 4],
+    ['casa', 2],
+    ['tech', 3]
+  ]);
+  assert.equal(content.portfolioVideos.length, 23);
+
+  for (const [id, capacity] of Object.entries(expected)) {
+    const marker = `data-category="${id}"`;
+    const start = html.indexOf(marker);
+    assert.notEqual(start, -1, `missing category ${id}`);
+    const next = html.indexOf('<div class="category-block reveal"', start + marker.length);
+    const end = next === -1 ? html.indexOf('</section>', start) : next;
+    const block = html.slice(start, end);
+    assert.equal((block.match(/<article class="video-card"/g) || []).length, capacity);
+  }
+});
+
 test('site copy updates bound text and attributes without changing unrelated elements', () => {
   const restoreDocument = installTemplateDocument();
   const textElement = {

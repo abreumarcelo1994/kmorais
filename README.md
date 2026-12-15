@@ -165,12 +165,19 @@ Este bloco é atualizado pelo CMS junto com o conteúdo publicado.
 - **portfolioIntro**: Do roteiro ao video final, cada entrega nasce alinhada ao objetivo da marca: conectar, explicar ou converter.
 - **categories.1.name**: Beleza
 - **categories.1.description**: rotina, textura e resultado real
+- **categories.1.capacity**: 8
 - **categories.2.name**: Saúde & Autocuidado
 - **categories.2.description**: bem-estar, cuidado e confiança
-- **categories.3.name**: Casa, Comida & Lifestyle
-- **categories.3.description**: rotina real, casa e experiência
-- **categories.4.name**: Tech, Apps & Ofertas
-- **categories.4.description**: explicação simples e desejo imediato
+- **categories.2.capacity**: 6
+- **categories.3.name**: Comidas & Snacks
+- **categories.3.description**: Ruffles, pães Assaí e experiências gastronômicas
+- **categories.3.capacity**: 4
+- **categories.4.name**: Casa & Limpeza
+- **categories.4.description**: produto em uso e rotina doméstica
+- **categories.4.capacity**: 2
+- **categories.5.name**: Tech, Apps & Ofertas
+- **categories.5.description**: explicação simples e desejo imediato
+- **categories.5.capacity**: 3
 - **portfolioVideos.1.label**: get ready with me
 - **portfolioVideos.2.label**: unboxing & teste
 - **portfolioVideos.3.label**: rotina de cuidados
@@ -194,13 +201,6 @@ Este bloco é atualizado pelo CMS junto com o conteúdo publicado.
 - **portfolioVideos.21.label**: transicao capilar
 - **portfolioVideos.22.label**: review sincera
 - **portfolioVideos.23.label**: unboxing
-- **portfolioVideos.24.label**: formato sensorial
-- **portfolioVideos.25.label**: rotina de cuidados
-- **portfolioVideos.26.label**: foco em conversao
-- **portfolioVideos.27.label**: roteiro para ads
-- **portfolioVideos.28.label**: marketplace trends
-- **portfolioVideos.29.label**: demonstracao
-- **portfolioVideos.30.label**: clips para campanha
 - **realCases.1.tag**: 01 / Instagram Reel
 - **realCases.1.title**: Conteudo com cara de rotina
 - **realCases.1.desc**: Para aproximar produto e audiencia sem perder naturalidade.

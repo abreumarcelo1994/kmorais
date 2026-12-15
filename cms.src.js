@@ -289,10 +289,11 @@ const defaultCMSContent = {
   portfolioTitle: "Cases que<br><em>fazem vender.</em>",
   portfolioIntro: "Do roteiro ao video final, cada entrega nasce alinhada ao objetivo da marca: conectar, explicar ou converter.",
   categories: [
-    { id: "beleza", name: "Beleza", description: "rotina, textura e resultado real" },
-    { id: "saude", name: "Saúde & Autocuidado", description: "bem-estar, cuidado e confiança" },
-    { id: "lifestyle", name: "Casa, Comida & Lifestyle", description: "rotina real, casa e experiência" },
-    { id: "tech", name: "Tech, Apps & Ofertas", description: "explicação simples e desejo imediato" }
+    { id: "beleza", name: "Beleza", description: "rotina, textura e resultado real", capacity: 8 },
+    { id: "saude", name: "Saúde & Autocuidado", description: "bem-estar, cuidado e confiança", capacity: 6 },
+    { id: "comidas", name: "Comidas & Snacks", description: "Ruffles, pães Assaí e experiências gastronômicas", capacity: 4 },
+    { id: "casa", name: "Casa & Limpeza", description: "produto em uso e rotina doméstica", capacity: 2 },
+    { id: "tech", name: "Tech, Apps & Ofertas", description: "explicação simples e desejo imediato", capacity: 3 }
   ],
   portfolioVideos: [],
   servicesTitle: "Conteudo para<br><em>cada objetivo.</em>",
